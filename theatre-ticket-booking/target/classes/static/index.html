@@ -4,22 +4,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
-    <title>CineBook | Theatre Ticket Booking</title>
+    <title>CineBook | Theatre Booking Dashboard</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
+        :root {
+            --navy: #172238;
+            --navy-2: #22324c;
+            --gold: #d6a64b;
+            --gold-soft: #fbf4e6;
+            --ink: #202938;
+            --muted: #778196;
+            --page: #f4f6fa;
+            --line: #e7ebf1;
+            --white: #fff;
+            --green: #26966d;
+            --red: #d94c58;
+        }
+
         * {
             box-sizing: border-box;
         }
 
         body {
             margin: 0;
-            background: #101116;
-            color: #f5f2eb;
+            background: var(--page);
+            color: var(--ink);
             font-family: 'DM Sans', sans-serif;
             font-size: 14px;
         }
@@ -27,368 +40,455 @@
         /* NAVBAR */
 
         .cine-nav {
-            background: #101116;
-            padding: 18px 0;
-            border-bottom: 1px solid #34353e;
+            height: 72px;
+            background: var(--navy);
+            box-shadow: 0 3px 18px #17223820;
         }
 
         .navbar-brand {
+            font-size: 18px;
             font-weight: 800;
-            letter-spacing: 2px;
-            font-size: 20px;
+            letter-spacing: 1.8px;
+            color: #fff !important;
         }
 
         .brand-mark {
-            display: inline-grid;
+            display: grid;
             place-items: center;
-            width: 38px;
-            height: 38px;
-            border: 1px solid #e6b85c;
-            color: #e6b85c;
-            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            border: 1px solid var(--gold);
+            border-radius: 11px;
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
             font-size: 23px;
         }
 
-        .brand-accent {
-            color: #e6b85c;
+        .brand-accent,
+        .footer-brand span {
+            color: var(--gold);
         }
 
         .nav-meta {
-            color: #aaa;
+            color: #b9c2d1;
             font-size: 10px;
-            letter-spacing: 2px;
+            letter-spacing: 1.8px;
+            font-weight: 700;
         }
 
-        /* MAIN CONTAINER */
-
         .page-wrap {
-            max-width: 1200px;
+            max-width: 1240px;
             padding-bottom: 35px;
         }
 
         /* HERO SECTION */
 
         .hero-panel {
-            margin: 30px 0;
-            min-height: 360px;
-            background: linear-gradient(
-                115deg,
-                #1d1e25,
-                #29252a,
-                #44331d
-            );
-            border: 1px solid #51432e;
-            border-radius: 10px;
-            padding: 50px;
             position: relative;
             overflow: hidden;
+            margin: 30px 0 24px;
+            padding: 42px 48px;
+            min-height: 250px;
+            border-radius: 16px;
+            background: linear-gradient(
+                115deg,
+                #172238 0%,
+                #263954 68%,
+                #35445a 100%
+            );
+            color: #fff;
+            box-shadow: 0 14px 35px #17223822;
             display: flex;
             align-items: center;
-            box-shadow: 0 20px 50px #0005;
+        }
+
+        .hero-panel:before,
+        .hero-panel:after {
+            content: "";
+            position: absolute;
+            border: 1px solid #ffffff18;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-panel:before {
+            width: 340px;
+            height: 340px;
+            right: 8%;
+            top: -95px;
+        }
+
+        .hero-panel:after {
+            width: 245px;
+            height: 245px;
+            right: 12%;
+            top: -47px;
         }
 
         .hero-content {
             position: relative;
             z-index: 2;
-            max-width: 520px;
+            max-width: 580px;
         }
 
         .eyebrow {
-            color: #e6b85c;
             font-size: 10px;
             font-weight: 800;
             letter-spacing: 2px;
-            margin-bottom: 15px;
+            color: var(--gold);
+            margin-bottom: 12px;
         }
 
         .hero-panel h1 {
             font-family: 'Playfair Display', serif;
-            font-size: 58px;
-            line-height: 1.1;
-            margin-bottom: 15px;
+            font-size: 43px;
+            line-height: 1.12;
+            margin: 0 0 12px;
         }
 
         .hero-panel h1 em {
-            color: #e6b85c;
+            font-style: normal;
+            color: #f0c977;
         }
 
         .hero-panel p {
-            color: #bbb;
-            line-height: 1.8;
-            margin-bottom: 25px;
-        }
-
-        .btn-gold {
-            background: #e6b85c;
-            color: #17191f;
-            border: none;
-            padding: 13px 22px;
-            border-radius: 5px;
-            font-weight: 800;
-            font-size: 12px;
-        }
-
-        .btn-gold:hover {
-            background: #f5cc7c;
-            color: #17191f;
+            max-width: 480px;
+            color: #c7d0dc;
+            line-height: 1.7;
+            font-size: 13px;
+            margin: 0 0 21px;
         }
 
         .hero-art {
             position: absolute;
-            right: 10%;
-            top: 20px;
-            width: 300px;
-            height: 300px;
-            border: 2px dashed #9b7840;
+            right: 12%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 180px;
+            height: 180px;
+            border: 1px solid #d6a64b66;
             border-radius: 50%;
-            opacity: .8;
             display: grid;
             place-items: center;
+            z-index: 1;
+        }
+
+        .hero-art:before,
+        .hero-art:after {
+            content: "";
+            position: absolute;
+            border: 1px solid #d6a64b55;
+            border-radius: 50%;
+        }
+
+        .hero-art:before {
+            inset: 18px;
+        }
+
+        .hero-art:after {
+            inset: 38px;
         }
 
         .ticket-art {
-            width: 150px;
-            height: 180px;
-            background: #e6b85c;
-            color: #222;
-            transform: rotate(10deg);
+            position: relative;
+            z-index: 2;
+            width: 88px;
+            height: 112px;
+            background: var(--gold);
+            color: #273044;
             display: flex;
             flex-direction: column;
-            justify-content: center;
             align-items: center;
-            box-shadow: 10px 15px 30px #0008;
+            justify-content: center;
+            transform: rotate(8deg);
+            box-shadow: 0 12px 24px #0004;
+            border-radius: 5px;
         }
 
-        .ticket-symbol {
-            font-size: 65px;
-        }
-
-        .ticket-top,
-        .ticket-bottom {
-            font-weight: 800;
+        .ticket-art strong {
             font-size: 9px;
-            letter-spacing: 2px;
-        }
-
-        .hero-index {
-            position: absolute;
-            bottom: 15px;
-            left: 50px;
-            color: #999;
-            font-size: 10px;
-            letter-spacing: 2px;
-        }
-
-        /* DASHBOARD CARDS */
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 18px;
-            margin-bottom: 50px;
-        }
-
-        .stat-card {
-            background: linear-gradient(145deg, #25262e, #191a20);
-            border: 1px solid #393a42;
-            border-radius: 8px;
-            padding: 24px;
-            min-height: 145px;
-        }
-
-        .stat-icon {
-            color: #e6b85c;
-            font-size: 22px;
-            float: right;
-        }
-
-        .stat-label {
-            font-size: 10px;
-            color: #aaa;
-            font-weight: 800;
             letter-spacing: 1.5px;
         }
 
-        .stat-value {
-            font-size: 34px;
+        .ticket-symbol {
+            font-size: 42px;
+            line-height: 1.15;
+        }
+
+        .ticket-art small {
+            font-size: 7px;
             font-weight: 800;
-            margin: 12px 0 3px;
-            color: white;
+            letter-spacing: 1px;
+        }
+
+        /* BUTTONS */
+
+        .btn-gold {
+            background: var(--gold);
+            border: 1px solid var(--gold);
+            color: #1d293d;
+            font-weight: 800;
+            font-size: 12px;
+            padding: 11px 18px;
+            border-radius: 7px;
+        }
+
+        .btn-gold:hover {
+            background: #e8bd6b;
+            border-color: #e8bd6b;
+            color: #172238;
+        }
+
+        .btn-gold span {
+            margin-left: 9px;
+        }
+
+        .alert-slot:empty {
+            display: none;
+        }
+
+        /* DASHBOARD STATISTICS */
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 15px;
+            margin-bottom: 38px;
+        }
+
+        .stat-card {
+            position: relative;
+            background: var(--white);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 20px 21px;
+            min-height: 125px;
+            box-shadow: 0 4px 15px #25334a08;
+        }
+
+        .stat-icon {
+            position: absolute;
+            right: 18px;
+            top: 17px;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--gold-soft);
+            color: #a97924;
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            font-size: 9px;
+            letter-spacing: 1.25px;
+            color: #8993a4;
+            font-weight: 800;
+        }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+            margin: 9px 0 1px;
+            color: var(--navy);
         }
 
         .stat-foot {
-            color: #999;
-            font-size: 11px;
+            font-size: 10px;
+            color: #9aa3b1;
         }
 
         /* SECTION HEADINGS */
 
         .content-section {
-            margin-bottom: 45px;
+            margin-bottom: 34px;
         }
 
         .section-heading {
             display: flex;
             justify-content: space-between;
             align-items: end;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
         .dark-eyebrow {
-            color: #e6b85c;
+            color: #a97924;
+            margin-bottom: 6px;
         }
 
         .section-heading h2 {
             font-family: 'Playfair Display', serif;
-            font-size: 32px;
-            color: #fff;
+            font-size: 27px;
+            color: var(--navy);
+            margin: 0 0 4px;
         }
 
         .section-heading p {
-            color: #aaa;
+            margin: 0;
+            color: #8490a1;
             font-size: 12px;
         }
 
         .section-number {
-            color: #888;
             font-size: 10px;
+            letter-spacing: 1.4px;
+            color: #a1aaba;
+            padding-bottom: 4px;
         }
 
         /* PANELS */
 
         .panel {
-            background: #1d1e25;
-            border: 1px solid #393a42;
-            border-radius: 9px;
-            padding: 25px;
-            box-shadow: 0 10px 30px #0003;
+            background: #fff;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 23px;
+            box-shadow: 0 5px 18px #25334a08;
         }
 
         .panel-title {
             display: flex;
             align-items: center;
-            gap: 15px;
-            border-bottom: 1px solid #393a42;
-            padding-bottom: 18px;
-            margin-bottom: 22px;
+            gap: 12px;
+            border-bottom: 1px solid #edf0f4;
+            padding-bottom: 16px;
+            margin-bottom: 19px;
         }
 
         .panel-mark {
-            color: #e6b85c;
-            font-size: 23px;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--gold-soft);
+            color: #a97924;
+            font-size: 17px;
         }
 
         .panel-title h3 {
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 800;
-            margin: 0;
+            margin: 0 0 3px;
+            color: var(--navy);
         }
 
         .panel-title small {
-            color: #999;
+            font-size: 10px;
+            color: #929cac;
         }
 
         /* FORM */
 
         .form-label {
-            font-size: 10px;
+            font-size: 9px;
+            letter-spacing: 1.1px;
             font-weight: 800;
-            color: #d4c9ae;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
+            color: #657186;
+            margin-bottom: 7px;
         }
 
         .form-control,
         .form-select {
-            background: #14151a;
-            border: 1px solid #41424a;
-            color: #fff;
-            border-radius: 5px;
-            min-height: 45px;
-            padding: 11px 13px;
+            min-height: 44px;
+            padding: 10px 12px;
+            border: 1px solid #dfe4ec;
+            border-radius: 7px;
+            background: #fff;
+            color: #263248;
             font-size: 12px;
         }
 
         .form-control::placeholder {
-            color: #888;
+            color: #aab2bf;
         }
 
         .form-control:focus,
         .form-select:focus {
-            background: #191a20;
-            color: #fff;
-            border-color: #e6b85c;
-            box-shadow: 0 0 0 .2rem #e6b85c22;
+            border-color: var(--gold);
+            box-shadow: 0 0 0 .2rem #d6a64b24;
         }
 
         .form-select option {
-            background: #202127;
-            color: white;
+            color: #263248;
         }
 
+        /* TOTAL PREVIEW */
+
         .total-preview {
-            background: #302719;
-            border: 1px solid #66512d;
-            min-height: 45px;
-            padding: 10px 15px;
+            height: 100%;
+            min-height: 44px;
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            border-radius: 5px;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 13px;
+            background: #fbf7ed;
+            border: 1px solid #f0e4c9;
+            border-radius: 7px;
         }
 
         .total-preview span {
-            color: #c4a66e;
-            font-size: 10px;
+            font-size: 9px;
+            letter-spacing: 1px;
             font-weight: 800;
+            color: #92794f;
         }
 
         .total-preview strong {
-            color: #f0c66e;
-            font-size: 20px;
+            font-size: 18px;
+            color: #946a20;
         }
+
+        /* FORM ACTIONS */
 
         .form-actions {
             display: flex;
-            gap: 12px;
-            margin-top: 10px;
+            gap: 10px;
+            margin-top: 7px;
         }
 
         .btn-quiet {
-            background: #303139;
-            border: 1px solid #484951;
-            color: white;
-            padding: 12px 20px;
-            border-radius: 5px;
-            font-size: 12px;
+            background: #f5f7fa;
+            border: 1px solid #e1e6ee;
+            color: #5f6b7d;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 10px 16px;
+            border-radius: 7px;
         }
 
         .btn-quiet:hover {
-            background: #44454e;
-            color: white;
+            background: #eaf0f6;
+            color: var(--navy);
         }
 
         /* SEARCH AND REPORTS */
 
         .search-panel {
-            padding: 25px;
+            padding: 20px 22px;
         }
 
         .btn-dark {
-            background: #e6b85c;
-            border: none;
-            color: #17191f;
-            font-weight: 800;
-            padding: 12px;
-            font-size: 12px;
+            background: var(--navy);
+            border: 1px solid var(--navy);
+            color: #fff;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 11px 14px;
         }
 
         .btn-dark:hover {
-            background: #f5cc7c;
-            color: #17191f;
+            background: var(--navy-2);
+            border-color: var(--navy-2);
+            color: #fff;
         }
 
-        /* BOOKING TABLE */
+        /* BOOKING RECORDS */
 
         .records-panel {
             padding: 0;
@@ -396,73 +496,132 @@
         }
 
         .records-toolbar {
-            padding: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 1px solid #393a42;
+            padding: 18px 21px;
+            background: #fff;
+            border-bottom: 1px solid var(--line);
         }
 
         .records-toolbar strong {
-            color: white;
+            font-size: 13px;
+            color: var(--navy);
         }
 
         .records-toolbar small {
             display: block;
-            color: #999;
-            margin-top: 5px;
+            color: #929cac;
+            font-size: 10px;
+            margin: 4px 0 0 16px;
         }
 
         .records-dot {
             display: inline-block;
-            height: 8px;
             width: 8px;
+            height: 8px;
             border-radius: 50%;
-            background: #7dc79a;
-            margin-right: 10px;
+            background: #42b883;
+            margin-right: 9px;
         }
 
         .btn-refresh {
-            background: #303139;
-            color: white;
-            border: 1px solid #484951;
-            font-size: 11px;
+            font-size: 10px;
+            font-weight: 800;
+            border: 1px solid #dfe4ec;
+            background: #fff;
+            color: #536176;
+            padding: 8px 12px;
+            border-radius: 7px;
         }
+
+        .btn-refresh:hover {
+            background: #f4f6fa;
+            color: var(--navy);
+        }
+
+        /* BOOKING TABLE */
 
         .table {
             min-width: 950px;
-            color: #ddd;
+            margin-bottom: 0;
             font-size: 11px;
+
+            --bs-table-bg: #fff;
+            --bs-table-color: #526075;
+            --bs-table-border-color: #edf0f4;
+            --bs-table-hover-bg: #f7f9fc;
+            --bs-table-hover-color: #263248;
         }
 
         .table thead th {
-            background: #292a32;
-            color: #e6b85c;
+            background: #f5f7fa !important;
+            color: #788498;
             font-size: 9px;
             letter-spacing: 1px;
-            padding: 16px 12px;
-            border-color: #41424a;
+            font-weight: 800;
+            padding: 15px 13px;
+            border-bottom: 1px solid #e6eaf0;
             white-space: nowrap;
         }
 
+        .table tbody tr,
         .table tbody td {
-            color: #ddd;
-            padding: 15px 12px;
-            border-color: #393a42;
+            background: #fff !important;
+            color: #596579 !important;
+        }
+
+        .table tbody td {
+            padding: 14px 13px;
+            border-bottom: 1px solid #edf0f4;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: 0;
         }
 
         .table tbody tr:hover td {
-            background: #292a32;
+            background: #f7f9fc !important;
         }
 
-        .table tbody td:nth-child(1) {
-            color: #e6b85c;
+        .table tbody td:first-child {
+            color: #a97924 !important;
             font-weight: 800;
         }
 
         .table tbody td:nth-child(3) {
-            color: white;
+            color: #263248 !important;
             font-weight: 700;
+        }
+
+        /* ACTION BUTTONS */
+
+        .action-btn {
+            font-size: 10px;
+            padding: 6px 10px;
+            border-radius: 6px;
+        }
+
+        /* DELETE MODAL */
+
+        .delete-dialog {
+            border: 0;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #fff;
+            color: var(--ink);
+        }
+
+        .delete-dialog .modal-header,
+        .delete-dialog .modal-footer {
+            border-color: #edf0f4;
+        }
+
+        .delete-dialog .modal-title {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--navy);
         }
 
         /* FOOTER */
@@ -470,101 +629,125 @@
         footer {
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            gap: 12px;
             flex-wrap: wrap;
-            gap: 15px;
-            padding: 25px 0;
-            border-top: 1px solid #393a42;
-            color: #999;
+            border-top: 1px solid #e1e6ee;
+            padding: 22px 0;
+            color: #8c96a6;
             font-size: 9px;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
         }
 
         .footer-brand {
-            color: white;
-            font-size: 15px;
+            font-size: 13px;
             font-weight: 800;
+            color: var(--navy);
+            letter-spacing: 2px;
         }
 
-        .footer-brand span {
-            color: #e6b85c;
-        }
+        /* MOBILE RESPONSIVE */
 
-        /* DELETE MODAL */
+        @media(max-width:767px) {
 
-        .delete-dialog {
-            background: #202127;
-            color: white;
-        }
+            .cine-nav {
+                height: auto;
+                min-height: 66px;
+                padding: 10px 0;
+            }
 
-        .delete-dialog .modal-header,
-        .delete-dialog .modal-footer {
-            border-color: #41424a;
-        }
-
-        .delete-dialog .btn-close {
-            filter: invert(1);
-        }
-
-        /* RESPONSIVE DESIGN */
-
-        @media(max-width: 767px) {
+            .nav-meta {
+                font-size: 8px;
+                letter-spacing: 1px;
+            }
 
             .hero-panel {
-                padding: 30px 22px;
-                min-height: 340px;
+                padding: 30px 24px;
+                min-height: 270px;
+                margin-top: 20px;
             }
 
             .hero-panel h1 {
-                font-size: 42px;
+                font-size: 35px;
+            }
+
+            .hero-panel p {
+                max-width: 95%;
             }
 
             .hero-art {
-                right: -140px;
-                opacity: .25;
+                right: -45px;
+                opacity: .22;
             }
 
             .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+                margin-bottom: 30px;
             }
 
             .stat-card {
                 padding: 15px;
+                min-height: 112px;
             }
 
             .stat-value {
-                font-size: 25px;
+                font-size: 23px;
+            }
+
+            .stat-icon {
+                right: 12px;
+                top: 12px;
+                width: 30px;
+                height: 30px;
             }
 
             .section-heading h2 {
-                font-size: 25px;
+                font-size: 23px;
             }
 
             .section-number {
                 display: none;
             }
 
-            .panel {
-                padding: 17px;
+            .panel,
+            .search-panel {
+                padding: 16px;
             }
 
             .records-panel {
                 padding: 0;
             }
 
-            .nav-meta {
-                display: none;
+            .records-toolbar {
+                padding: 15px;
+            }
+
+            .form-actions {
+                flex-wrap: wrap;
+            }
+
+            footer {
+                font-size: 8px;
             }
         }
 
-        @media(max-width: 420px) {
+        @media(max-width:420px) {
+
+            .hero-panel h1 {
+                font-size: 31px;
+            }
 
             .stats-grid {
                 grid-template-columns: 1fr 1fr;
             }
 
-            .hero-panel h1 {
-                font-size: 35px;
+            .stat-label {
+                font-size: 8px;
+            }
+
+            .stat-value {
+                font-size: 21px;
             }
         }
     </style>
@@ -572,667 +755,544 @@
 
 <body>
 
-<!-- NAVBAR -->
+    <!-- NAVBAR -->
 
-<nav class="navbar navbar-dark cine-nav">
-    <div class="container">
+    <nav class="navbar navbar-expand-lg navbar-dark cine-nav">
+        <div class="container">
 
-        <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-            <span class="brand-mark">C</span>
-            <span>CINE<span class="brand-accent">BOOK</span></span>
-        </a>
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#top">
+                <span class="brand-mark">C</span>
+                <span>CINE<span class="brand-accent">BOOK</span></span>
+            </a>
 
-        <div class="nav-meta">
-            THEATRE MANAGEMENT / ADMIN PORTAL
-        </div>
-
-    </div>
-</nav>
-
-
-<main class="container page-wrap">
-
-    <!-- HERO SECTION -->
-
-    <section class="hero-panel">
-
-        <div class="hero-content">
-
-            <div class="eyebrow">
-                YOUR CINEMA, UNDER CONTROL
+            <div class="nav-meta">
+                <span class="live-dot"></span>
+                THEATRE MANAGEMENT
+                <span class="mx-2">/</span>
+                ADMIN PORTAL
             </div>
 
-            <h1>
-                Every seat tells
-                <br>
-                <em>a story.</em>
-            </h1>
-
-            <p>
-                Manage show bookings, track ticket sales
-                and keep every screening running smoothly.
-            </p>
-
-            <button class="btn btn-gold" id="newBookingBtn">
-                + Create a booking
-            </button>
-
         </div>
+    </nav>
 
-        <div class="hero-art">
+    <main class="container page-wrap" id="top">
 
-            <div class="ticket-art">
+        <!-- HERO SECTION -->
 
-                <div class="ticket-top">ADMIT ONE</div>
+        <section class="hero-panel">
 
-                <div class="ticket-symbol">✦</div>
+            <div class="hero-content">
 
-                <div class="ticket-bottom">
-                    CINEMA EXPERIENCE
+                <div class="eyebrow">
+                    YOUR CINEMA. ONE SIMPLE DASHBOARD.
                 </div>
 
-            </div>
-
-        </div>
-
-        <div class="hero-index">
-            01 — DASHBOARD
-        </div>
-
-    </section>
-
-
-    <!-- ALERT -->
-
-    <div id="alertArea"></div>
-
-
-    <!-- DASHBOARD STATISTICS -->
-
-    <section class="stats-grid">
-
-        <article class="stat-card">
-
-            <div class="stat-icon">▣</div>
-
-            <div class="stat-label">
-                TOTAL BOOKINGS
-            </div>
-
-            <div class="stat-value" id="totalBookings">0</div>
-
-            <div class="stat-foot">
-                All reservations
-            </div>
-
-        </article>
-
-
-        <article class="stat-card">
-
-            <div class="stat-icon">▦</div>
-
-            <div class="stat-label">
-                SEATS RESERVED
-            </div>
-
-            <div class="stat-value" id="totalSeats">0</div>
-
-            <div class="stat-foot">
-                Tickets issued
-            </div>
-
-        </article>
-
-
-        <article class="stat-card">
-
-            <div class="stat-icon">₹</div>
-
-            <div class="stat-label">
-                TOTAL REVENUE
-            </div>
-
-            <div class="stat-value" id="totalRevenue">₹0.00</div>
-
-            <div class="stat-foot">
-                Booking collection
-            </div>
-
-        </article>
-
-
-        <article class="stat-card">
-
-            <div class="stat-icon">◷</div>
-
-            <div class="stat-label">
-                SHOWING RECORDS
-            </div>
-
-            <div class="stat-value" id="visibleBookings">0</div>
-
-            <div class="stat-foot">
-                Current view
-            </div>
-
-        </article>
-
-    </section>
-
-
-    <!-- BOOKING FORM -->
-
-    <section class="content-section" id="bookingSection">
-
-        <div class="section-heading">
-
-            <div>
-
-                <div class="eyebrow dark-eyebrow">
-                    RESERVATION DESK
-                </div>
-
-                <h2>Booking details</h2>
+                <h1>
+                    Make every show<br>
+                    <em>worth remembering.</em>
+                </h1>
 
                 <p>
-                    Enter the customer and show information below.
+                    Manage reservations, keep track of ticket sales
+                    and organize every screening from one easy workspace.
                 </p>
 
+                <button class="btn btn-gold" id="newBookingBtn" type="button">
+                    Create a booking <span>→</span>
+                </button>
+
             </div>
 
-            <span class="section-number">01 / 03</span>
+            <div class="hero-art" aria-hidden="true">
+                <div class="ticket-art">
+                    <strong>ADMIT ONE</strong>
+                    <span class="ticket-symbol">✦</span>
+                    <small>CINEMA EXPERIENCE</small>
+                </div>
+            </div>
 
-        </div>
+        </section>
 
+        <!-- ALERT -->
 
-        <div class="panel booking-panel">
+        <div id="alertArea" class="alert-slot"></div>
 
-            <div class="panel-title">
+        <!-- DASHBOARD STATISTICS -->
 
-                <span class="panel-mark">✦</span>
+        <section class="stats-grid" aria-label="Booking statistics">
+
+            <article class="stat-card">
+                <div class="stat-icon">▣</div>
+                <div class="stat-label">TOTAL BOOKINGS</div>
+                <div class="stat-value" id="totalBookings">0</div>
+                <div class="stat-foot">All reservations</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">▦</div>
+                <div class="stat-label">SEATS RESERVED</div>
+                <div class="stat-value" id="totalSeats">0</div>
+                <div class="stat-foot">Tickets issued</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">₹</div>
+                <div class="stat-label">TOTAL REVENUE</div>
+                <div class="stat-value" id="totalRevenue">₹0.00</div>
+                <div class="stat-foot">Booking collection</div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">◷</div>
+                <div class="stat-label">SHOWING RECORDS</div>
+                <div class="stat-value" id="visibleBookings">0</div>
+                <div class="stat-foot">Current view</div>
+            </article>
+
+        </section>
+
+        <!-- BOOKING FORM -->
+
+        <section class="content-section" id="bookingSection">
+
+            <div class="section-heading">
 
                 <div>
-                    <h3>New reservation</h3>
-                    <small>Fields marked * are required</small>
+                    <div class="eyebrow dark-eyebrow">
+                        RESERVATION DESK
+                    </div>
+
+                    <h2>Booking details</h2>
+
+                    <p>
+                        Add a new reservation or update an existing one.
+                    </p>
                 </div>
+
+                <span class="section-number">01 / 03</span>
 
             </div>
 
+            <div class="panel booking-panel">
 
-            <form id="bookingForm" class="row g-3">
+                <div class="panel-title">
 
-                <input type="hidden" id="bookingId">
+                    <span class="panel-mark">✦</span>
 
-
-                <!-- CUSTOMER NAME -->
-
-                <div class="col-md-6">
-
-                    <label class="form-label" for="customerName">
-                        CUSTOMER NAME *
-                    </label>
-
-                    <input
-                        class="form-control"
-                        id="customerName"
-                        maxlength="100"
-                        placeholder="Enter customer full name"
-                        required>
+                    <div>
+                        <h3>New reservation</h3>
+                        <small>Complete the details to reserve your seats</small>
+                    </div>
 
                 </div>
 
+                <form id="bookingForm" class="row g-3">
 
-                <!-- MOVIE NAME DROPDOWN -->
+                    <input type="hidden" id="bookingId">
 
-                <div class="col-md-6">
+                    <div class="col-md-6">
 
-                    <label class="form-label" for="movieName">
-                        MOVIE NAME *
-                    </label>
+                        <label class="form-label" for="customerName">
+                            CUSTOMER NAME *
+                        </label>
 
-                    <select
-                        class="form-select"
-                        id="movieName"
-                        required>
+                        <input
+                            class="form-control"
+                            id="customerName"
+                            maxlength="100"
+                            placeholder="Enter customer full name"
+                            required>
 
-                        <option value="">-- Select Movie --</option>
+                    </div>
 
-                        <option value="Kantara">Kantara</option>
+                    <div class="col-md-6">
 
-                        <option value="KGF Chapter 2">
-                            KGF Chapter 2
-                        </option>
+                        <label class="form-label" for="movieName">
+                            MOVIE NAME *
+                        </label>
 
-                        <option value="Salaar">Salaar</option>
+                        <select class="form-select" id="movieName" required>
 
-                        <option value="Leo">Leo</option>
+                            <option value="">Select a movie</option>
+                            <option value="Kantara">Kantara</option>
+                            <option value="KGF Chapter 2">KGF Chapter 2</option>
+                            <option value="Salaar">Salaar</option>
+                            <option value="Leo">Leo</option>
+                            <option value="Pushpa 2">Pushpa 2</option>
+                            <option value="Devara">Devara</option>
+                            <option value="Other">Other</option>
 
-                        <option value="Pushpa 2">Pushpa 2</option>
+                        </select>
 
-                        <option value="Devara">Devara</option>
+                    </div>
 
-                        <option value="Other">Other</option>
+                    <div class="col-md-4">
 
-                    </select>
+                        <label class="form-label" for="showDate">
+                            SHOW DATE *
+                        </label>
 
+                        <input
+                            type="date"
+                            class="form-control"
+                            id="showDate"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="showTime">
+                            SHOW TIME *
+                        </label>
+
+                        <select class="form-select" id="showTime" required>
+
+                            <option value="">Select show time</option>
+                            <option value="09:00 AM">09:00 AM</option>
+                            <option value="10:00 AM">10:00 AM</option>
+                            <option value="11:00 AM">11:00 AM</option>
+                            <option value="12:00 PM">12:00 PM</option>
+                            <option value="01:00 PM">01:00 PM</option>
+                            <option value="02:00 PM">02:00 PM</option>
+                            <option value="03:00 PM">03:00 PM</option>
+                            <option value="04:00 PM">04:00 PM</option>
+                            <option value="05:00 PM">05:00 PM</option>
+                            <option value="06:00 PM">06:00 PM</option>
+                            <option value="07:00 PM">07:00 PM</option>
+                            <option value="08:00 PM">08:00 PM</option>
+                            <option value="09:00 PM">09:00 PM</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label class="form-label" for="seatsBooked">
+                            SEATS BOOKED *
+                        </label>
+
+                        <input
+                            type="number"
+                            min="1"
+                            max="20"
+                            class="form-control"
+                            id="seatsBooked"
+                            placeholder="Enter number of seats"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label" for="unitPrice">
+                            PRICE PER SEAT (₹) *
+                        </label>
+
+                        <input
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            class="form-control"
+                            id="unitPrice"
+                            placeholder="Example: 180"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            BOOKING TOTAL
+                        </label>
+
+                        <div class="total-preview">
+
+                            <span>ESTIMATED AMOUNT</span>
+
+                            <strong id="amountPreview">
+                                Total: ₹0.00
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 form-actions">
+
+                        <button
+                            class="btn btn-gold"
+                            type="submit"
+                            id="saveBtn">
+
+                            Save booking <span>→</span>
+
+                        </button>
+
+                        <button
+                            class="btn btn-quiet"
+                            type="button"
+                            id="clearBtn">
+
+                            Clear form
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <!-- SEARCH AND REPORTS -->
+
+        <section class="content-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <div class="eyebrow dark-eyebrow">
+                        FIND A RESERVATION
+                    </div>
+
+                    <h2>Search &amp; reports</h2>
+
+                    <p>
+                        Filter booking records by date, movie or customer.
+                    </p>
                 </div>
 
+                <span class="section-number">02 / 03</span>
 
-                <!-- SHOW DATE -->
+            </div>
 
-                <div class="col-md-4">
+            <div class="panel search-panel">
 
-                    <label class="form-label" for="showDate">
-                        SHOW DATE *
-                    </label>
+                <div class="row g-3 align-items-end">
 
-                    <input
-                        type="date"
-                        class="form-control"
-                        id="showDate"
-                        required>
+                    <div class="col-md-3">
 
-                </div>
+                        <label class="form-label" for="reportType">
+                            REPORT TYPE
+                        </label>
 
+                        <select id="reportType" class="form-select">
 
-                <!-- SHOW TIME DROPDOWN -->
+                            <option value="all">All bookings</option>
+                            <option value="date">By show date</option>
+                            <option value="movie">By movie</option>
+                            <option value="customer">By customer</option>
 
-                <div class="col-md-4">
+                        </select>
 
-                    <label class="form-label" for="showTime">
-                        SHOW TIME *
-                    </label>
+                    </div>
 
-                    <select
-                        class="form-select"
-                        id="showTime"
-                        required>
+                    <div class="col-md-5" id="reportValueWrap">
 
-                        <option value="">-- Select Show Time --</option>
+                        <label class="form-label" for="reportValue">
+                            SEARCH VALUE
+                        </label>
 
-                        <option value="09:00 AM">09:00 AM</option>
+						<select id="reportValue" class="form-select" disabled>
+						    <option value="">Select report type first</option>
+						</select>
 
-                        <option value="10:00 AM">10:00 AM</option>
+                    </div>
 
-                        <option value="11:00 AM">11:00 AM</option>
+                    <div class="col-md-4 d-flex gap-2">
 
-                        <option value="12:00 PM">12:00 PM</option>
+                        <button
+                            class="btn btn-dark flex-grow-1"
+                            type="button"
+                            id="filterBtn">
 
-                        <option value="01:00 PM">01:00 PM</option>
+                            Run report ↗
 
-                        <option value="02:00 PM">02:00 PM</option>
+                        </button>
 
-                        <option value="03:00 PM">03:00 PM</option>
+                        <button
+                            class="btn btn-quiet"
+                            type="button"
+                            id="resetBtn">
 
-                        <option value="04:00 PM">04:00 PM</option>
+                            Reset
 
-                        <option value="05:00 PM">05:00 PM</option>
-
-                        <option value="06:00 PM">06:00 PM</option>
-
-                        <option value="07:00 PM">07:00 PM</option>
-
-                        <option value="08:00 PM">08:00 PM</option>
-
-                        <option value="09:00 PM">09:00 PM</option>
-
-                    </select>
-
-                </div>
-
-
-                <!-- SEATS -->
-
-                <div class="col-md-4">
-
-                    <label class="form-label" for="seatsBooked">
-                        SEATS BOOKED *
-                    </label>
-
-                    <input
-                        type="number"
-                        min="1"
-                        max="20"
-                        class="form-control"
-                        id="seatsBooked"
-                        placeholder="Number of seats"
-                        required>
-
-                </div>
-
-
-                <!-- PRICE -->
-
-                <div class="col-md-6">
-
-                    <label class="form-label" for="unitPrice">
-                        PRICE PER SEAT (₹) *
-                    </label>
-
-                    <input
-                        type="number"
-                        min="0.01"
-                        step="0.01"
-                        class="form-control"
-                        id="unitPrice"
-                        placeholder="e.g. 180"
-                        required>
-
-                </div>
-
-
-                <!-- TOTAL AMOUNT -->
-
-                <div class="col-md-6">
-
-                    <div class="total-preview">
-
-                        <span>ESTIMATED TOTAL</span>
-
-                        <strong id="amountPreview">
-                            ₹0.00
-                        </strong>
+                        </button>
 
                     </div>
 
                 </div>
 
-
-                <!-- BUTTONS -->
-
-                <div class="col-12 form-actions">
-
-                    <button
-                        class="btn btn-gold"
-                        type="submit"
-                        id="saveBtn">
-
-                        Save booking →
-
-                    </button>
-
-
-                    <button
-                        class="btn btn-quiet"
-                        type="button"
-                        id="clearBtn">
-
-                        Clear form
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
-    </section>
-
-
-    <!-- SEARCH AND REPORTS -->
-
-    <section class="content-section">
-
-        <div class="section-heading">
-
-            <div>
-
-                <div class="eyebrow dark-eyebrow">
-                    FIND A RESERVATION
-                </div>
-
-                <h2>Search & Reports</h2>
-
-                <p>
-                    Filter records by date, movie or customer.
-                </p>
-
             </div>
 
-            <span class="section-number">02 / 03</span>
+        </section>
 
-        </div>
+        <!-- BOOKING RECORDS -->
 
+        <section class="content-section records-section">
 
-        <div class="panel search-panel">
-
-            <div class="row g-3 align-items-end">
-
-                <div class="col-md-3">
-
-                    <label class="form-label" for="reportType">
-                        REPORT TYPE
-                    </label>
-
-                    <select id="reportType" class="form-select">
-
-                        <option value="all">All bookings</option>
-
-                        <option value="date">By show date</option>
-
-                        <option value="movie">By movie</option>
-
-                        <option value="customer">By customer</option>
-
-                    </select>
-
-                </div>
-
-
-                <div class="col-md-5" id="reportValueWrap">
-
-                    <label class="form-label" for="reportValue">
-                        SEARCH VALUE
-                    </label>
-
-                    <input
-                        id="reportValue"
-                        class="form-control"
-                        placeholder="Enter report value">
-
-                </div>
-
-
-                <div class="col-md-4 d-flex gap-2">
-
-                    <button
-                        class="btn btn-dark flex-grow-1"
-                        id="filterBtn">
-
-                        Run report ↗
-
-                    </button>
-
-                    <button
-                        class="btn btn-quiet"
-                        id="resetBtn">
-
-                        Reset
-
-                    </button>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- BOOKING RECORDS -->
-
-    <section class="content-section records-section">
-
-        <div class="section-heading">
-
-            <div>
-
-                <div class="eyebrow dark-eyebrow">
-                    THE BOOKING REGISTER
-                </div>
-
-                <h2>All reservations</h2>
-
-                <p>
-                    Review, edit or cancel ticket bookings.
-                </p>
-
-            </div>
-
-            <span class="section-number">03 / 03</span>
-
-        </div>
-
-
-        <div class="panel records-panel">
-
-            <div class="records-toolbar">
+            <div class="section-heading">
 
                 <div>
+                    <div class="eyebrow dark-eyebrow">
+                        THE BOOKING REGISTER
+                    </div>
 
-                    <span class="records-dot"></span>
+                    <h2>All reservations</h2>
 
-                    <strong>Booking records</strong>
+                    <p>
+                        Review, edit or cancel ticket bookings.
+                    </p>
+                </div>
 
-                    <small>Live database records</small>
+                <span class="section-number">03 / 03</span>
+
+            </div>
+
+            <div class="panel records-panel">
+
+                <div class="records-toolbar">
+
+                    <div>
+
+                        <span class="records-dot"></span>
+
+                        <strong>Booking records</strong>
+
+                        <small>Live database records</small>
+
+                    </div>
+
+                    <button
+                        class="btn btn-refresh"
+                        type="button"
+                        id="refreshBtn">
+
+                        ↻ &nbsp;Refresh
+
+                    </button>
 
                 </div>
 
+                <div class="table-responsive">
 
-                <button
-                    class="btn btn-refresh"
-                    id="refreshBtn">
+                    <table class="table align-middle">
 
-                    ↻ Refresh
+                        <thead>
 
-                </button>
+                            <tr>
+                                <th>ID</th>
+                                <th>CUSTOMER</th>
+                                <th>MOVIE</th>
+                                <th>DATE</th>
+                                <th>TIME</th>
+                                <th>SEATS</th>
+                                <th>PRICE</th>
+                                <th>TOTAL</th>
+                                <th>ACTIONS</th>
+                            </tr>
 
-            </div>
+                        </thead>
 
+                        <tbody id="bookingRows">
 
-            <div class="table-responsive">
+                            <tr>
+                                <td colspan="9" class="text-center py-4">
+                                    Loading bookings...
+                                </td>
+                            </tr>
 
-                <table class="table align-middle mb-0">
+                        </tbody>
 
-                    <thead>
+                    </table>
 
-                        <tr>
-                            <th>ID</th>
-                            <th>CUSTOMER</th>
-                            <th>MOVIE</th>
-                            <th>DATE</th>
-                            <th>TIME</th>
-                            <th>SEATS</th>
-                            <th>PRICE</th>
-                            <th>TOTAL</th>
-                            <th>ACTIONS</th>
-                        </tr>
-
-                    </thead>
-
-
-                    <tbody id="bookingRows">
-
-                        <tr>
-
-                            <td colspan="9"
-                                class="text-center text-muted py-4">
-
-                                Loading bookings...
-
-                            </td>
-
-                        </tr>
-
-                    </tbody>
-
-                </table>
+                </div>
 
             </div>
 
-        </div>
+        </section>
 
-    </section>
+        <!-- FOOTER -->
 
+        <footer>
 
-    <!-- FOOTER -->
+            <span class="footer-brand">
+                CINE<span>BOOK</span>
+            </span>
 
-    <footer>
+            <span>
+                THEATRE TICKET BOOKING SYSTEM
+            </span>
 
-        <span class="footer-brand">
-            CINE<span>BOOK</span>
-        </span>
+            <span>
+                SPRING BOOT · MYSQL
+            </span>
 
-        <span>THEATRE TICKET BOOKING SYSTEM</span>
+        </footer>
 
-        <span>SPRING BOOT · MYSQL</span>
+    </main>
 
-    </footer>
+    <!-- DELETE CONFIRMATION MODAL -->
 
-</main>
+    <div
+        class="modal fade"
+        id="deleteModal"
+        tabindex="-1"
+        aria-hidden="true">
 
+        <div class="modal-dialog modal-dialog-centered">
 
-<!-- DELETE CONFIRMATION MODAL -->
+            <div class="modal-content delete-dialog">
 
-<div
-    class="modal fade"
-    id="deleteModal"
-    tabindex="-1"
-    aria-hidden="true">
+                <div class="modal-header">
 
-    <div class="modal-dialog modal-dialog-centered">
+                    <h5 class="modal-title">
+                        Cancel this booking?
+                    </h5>
 
-        <div class="modal-content delete-dialog">
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                    </button>
 
-            <div class="modal-header">
+                </div>
 
-                <h5 class="modal-title">
-                    Cancel this booking?
-                </h5>
+                <div class="modal-body">
 
-                <button
-                    type="button"
-                    class="btn-close"
-                    data-bs-dismiss="modal">
-                </button>
+                    Are you sure you want to cancel booking
 
-            </div>
+                    <strong id="deleteBookingId"></strong>?
 
+                    This action cannot be undone.
 
-            <div class="modal-body">
+                </div>
 
-                Are you sure you want to cancel booking
+                <div class="modal-footer">
 
-                <strong id="deleteBookingId"></strong>?
+                    <button
+                        type="button"
+                        class="btn btn-quiet"
+                        data-bs-dismiss="modal">
 
-                This cannot be undone.
+                        Keep booking
 
-            </div>
+                    </button>
 
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        id="confirmDeleteBtn">
 
-            <div class="modal-footer">
+                        Cancel booking
 
-                <button
-                    type="button"
-                    class="btn btn-quiet"
-                    data-bs-dismiss="modal">
+                    </button>
 
-                    Keep booking
-
-                </button>
-
-
-                <button
-                    type="button"
-                    class="btn btn-danger"
-                    id="confirmDeleteBtn">
-
-                    Cancel booking
-
-                </button>
+                </div>
 
             </div>
 
@@ -1240,14 +1300,11 @@
 
     </div>
 
-</div>
+    <!-- JAVASCRIPT -->
 
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<!-- JAVASCRIPT -->
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script src="/js/app.js"></script>
+    <script src="/js/app.js"></script>
 
 </body>
 </html>

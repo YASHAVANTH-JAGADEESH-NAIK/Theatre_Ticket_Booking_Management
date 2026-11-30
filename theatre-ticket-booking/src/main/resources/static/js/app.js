@@ -150,3 +150,109 @@ $("reportType").addEventListener("change", () => {
 });
 $("reportType").dispatchEvent(new Event("change"));
 loadAll();
+
+
+// DYNAMIC REPORT VALUE DROPDOWN
+
+const reportType = document.getElementById("reportType");
+const reportValue = document.getElementById("reportValue");
+
+function updateReportDropdown() {
+
+    const type = reportType.value;
+
+    reportValue.innerHTML = "";
+
+    if (type === "all") {
+
+        reportValue.innerHTML =
+            '<option value="">All bookings</option>';
+
+        reportValue.disabled = true;
+        return;
+    }
+
+    reportValue.disabled = false;
+
+    let options = new Set();
+
+    // Get available values from booking records table
+    const rows = document.querySelectorAll(
+        "#bookingRows tr"
+    );
+
+    rows.forEach(row => {
+
+        const cells = row.querySelectorAll("td");
+
+        if (cells.length < 9) return;
+
+        let value = "";
+
+        if (type === "customer") {
+            value = cells[1].textContent.trim();
+        }
+
+        else if (type === "movie") {
+            value = cells[2].textContent.trim();
+        }
+
+        else if (type === "date") {
+            value = cells[3].textContent.trim();
+        }
+
+        if (value && value !== "-") {
+            options.add(value);
+        }
+
+    });
+
+    const placeholder = {
+        date: "Select booking date",
+        movie: "Select movie",
+        customer: "Select customer"
+    };
+
+    reportValue.innerHTML =
+        `<option value="">${placeholder[type] || "Select value"}</option>`;
+
+    [...options].sort().forEach(value => {
+
+        const option = document.createElement("option");
+
+        option.value = value;
+        option.textContent = value;
+
+        reportValue.appendChild(option);
+
+    });
+
+    if (options.size === 0) {
+
+        reportValue.innerHTML =
+            '<option value="">No records available</option>';
+
+    }
+
+}
+
+// Update dropdown when report type changes
+reportType.addEventListener(
+    "change",
+    updateReportDropdown
+);
+
+// Update after refreshing booking records
+const bookingTable = document.getElementById("bookingRows");
+
+const observer = new MutationObserver(() => {
+    updateReportDropdown();
+});
+
+observer.observe(bookingTable, {
+    childList: true,
+    subtree: true
+});
+
+// Initial dropdown
+updateReportDropdown();
