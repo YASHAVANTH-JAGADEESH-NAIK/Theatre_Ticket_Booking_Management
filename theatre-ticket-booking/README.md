@@ -30,6 +30,10 @@ It uses Spring Boot for backend processing, MySQL for persistent data storage, a
 ### 1. Home Dashboard
 
 The dashboard provides an overview of the booking system, including booking statistics and quick access to booking management features.
+<p align="center">
+  <img src="https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/theatre-ticket-booking/home_detail.png" alt="Project banner" width="500" />
+</p>
+
 
 ![Home Dashboard](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/theatre-ticket-booking/home_detail.png)
 
