@@ -446,6 +446,20 @@ Project Repository: [Theatre Ticket Booking Management System](https://github.co
 
 ---
 
+🌐 Live Deployment
+
+The Theatre Ticket Booking Management System is deployed on Railway, allowing users to access the application online without installing it locally.
+
+Live Application: https://theatreticketbookingmanagement-production.up.railway.app/
+
+Deployment Platform
+Hosting: Railway
+Backend: Spring Boot 3.2.3
+Database: MySQL 8.x
+Application: Theatre Ticket Booking Management System
+
+Note: Application availability depends on the deployment and database services being operational.
+
 ## 📄 License
 
 This project is developed for educational and academic purposes.
