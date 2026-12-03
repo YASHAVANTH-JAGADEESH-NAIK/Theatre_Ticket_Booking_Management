@@ -109,3 +109,14 @@ theatre-ticket-booking/
                 ├── css/style.css
                 └── js/app.js
 ```
+
+
+## Interactive seat selection (added)
+- Select the movie, show date and show time, then the seat map loads the seats already booked for that exact show.
+- Choose the required number of seats (A1–H10). Selected seats are highlighted; booked seats are disabled.
+- Booking confirmation is blocked unless the number of selected seats exactly matches the ticket quantity.
+- Seat numbers are saved with the booking and shown in the booking register.
+- The backend re-checks seat availability when saving or updating, so a stale browser view cannot silently book an already-reserved seat.
+- Existing database tables are updated by Hibernate (`spring.jpa.hibernate.ddl-auto=update`). Existing bookings created before this feature have no historical seat assignments; they will display as “Not assigned” and cannot be inferred automatically.
+
+The theatre layout is currently a sample 8-row × 10-seat layout (A1–H10). Adjust the row/seat loops in `src/main/resources/static/js/app.js` if your theatre has a different layout.

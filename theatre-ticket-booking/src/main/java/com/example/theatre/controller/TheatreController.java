@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 
 @RestController
 @RequestMapping("/api/v1/theatre-bookings")
@@ -20,6 +21,13 @@ public class TheatreController {
 
     @GetMapping
     public List<TheatreBooking> getAll() { return service.getAll(); }
+
+    @GetMapping("/seats")
+    public Set<String> bookedSeats(@RequestParam String movieName, @RequestParam LocalDate showDate,
+                                   @RequestParam String showTime,
+                                   @RequestParam(required = false) Integer excludeBookingId) {
+        return service.bookedSeats(movieName, showDate, showTime, excludeBookingId);
+    }
 
     @GetMapping("/{id}")
     public TheatreBooking getById(@PathVariable Integer id) { return service.getById(id); }
@@ -53,5 +61,10 @@ public class TheatreController {
     @GetMapping("/reports/customer")
     public List<TheatreBooking> reportByCustomer(@RequestParam String customerName) {
         return service.byCustomer(customerName);
+    }
+
+    @GetMapping("/reports/time")
+    public List<TheatreBooking> reportByTime(@RequestParam String showTime) {
+        return service.byTime(showTime);
     }
 }

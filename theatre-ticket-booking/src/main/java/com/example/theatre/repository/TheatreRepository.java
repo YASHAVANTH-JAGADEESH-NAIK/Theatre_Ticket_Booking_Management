@@ -7,6 +7,8 @@ import java.util.List;
 
 public interface TheatreRepository extends JpaRepository<TheatreBooking, Integer> {
     List<TheatreBooking> findByShowDate(LocalDate showDate);
+    List<TheatreBooking> findByMovieNameIgnoreCaseAndShowDateAndShowTimeIgnoreCase(String movieName, LocalDate showDate, String showTime);
     List<TheatreBooking> findByMovieNameContainingIgnoreCase(String movieName);
     List<TheatreBooking> findByCustomerNameContainingIgnoreCase(String customerName);
+    List<TheatreBooking> findByShowTimeContainingIgnoreCase(String showTime);
 }

@@ -3,6 +3,8 @@ package com.example.theatre.entity;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 @Entity
 @Table(name = "theatre_bookings")
@@ -33,6 +35,11 @@ public class TheatreBooking {
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal totalAmount;
 
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "theatre_booking_seats", joinColumns = @JoinColumn(name = "booking_id"))
+    @Column(name = "seat_number", nullable = false, length = 8)
+    private Set<String> seatNumbers = new LinkedHashSet<>();
+
     public Integer getBookingId() { return bookingId; }
     public void setBookingId(Integer bookingId) { this.bookingId = bookingId; }
     public String getCustomerName() { return customerName; }
@@ -47,6 +54,8 @@ public class TheatreBooking {
     public void setSeatsBooked(Integer seatsBooked) { this.seatsBooked = seatsBooked; }
     public BigDecimal getUnitPrice() { return unitPrice; }
     public void setUnitPrice(BigDecimal unitPrice) { this.unitPrice = unitPrice; }
+    public Set<String> getSeatNumbers() { return seatNumbers; }
+    public void setSeatNumbers(Set<String> seatNumbers) { this.seatNumbers = seatNumbers == null ? new LinkedHashSet<>() : new LinkedHashSet<>(seatNumbers); }
     public BigDecimal getTotalAmount() { return totalAmount; }
     public void setTotalAmount(BigDecimal totalAmount) { this.totalAmount = totalAmount; }
 }

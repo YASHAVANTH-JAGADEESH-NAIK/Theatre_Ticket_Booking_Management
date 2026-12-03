@@ -3,224 +3,26 @@
 @media(max-width:767px){.nav-meta{font-size:8px;letter-spacing:1px}.hero-panel{padding:34px 25px;min-height:330px}.hero-panel h1{font-size:39px}.hero-art{opacity:.25;right:-90px}.hero-index{left:25px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:9px}.stat-card{padding:15px;min-height:115px}.stat-value{font-size:24px}.section-heading h2{font-size:23px}.section-number{display:none}.panel{padding:17px}.search-panel{padding:17px}.form-actions{flex-wrap:wrap}footer{gap:12px;flex-wrap:wrap}.nav-divider{padding:0 5px}}
 
 
-
-
-
-
-
-/* =====================================
-   CINEBOOK - LARGE SCREEN LAYOUT
-   ===================================== */
-
-html {
-    font-size: 17px;
-}
-
-body {
-    font-size: 17px;
-    line-height: 1.6;
-}
-
-/* Main page width */
-.container,
-.container-fluid {
-    max-width: 1500px !important;
-    width: 96% !important;
-}
-
-/* Main page spacing */
-main,
-.main-content {
-    padding: 35px 25px !important;
-}
-
-/* Navigation */
-.navbar {
-    min-height: 85px;
-    padding: 15px 35px !important;
-}
-
-.navbar-brand {
-    font-size: 27px !important;
-}
-
-/* Hero section */
-.hero-panel {
-    padding: 55px 50px !important;
-    min-height: 260px;
-    border-radius: 20px;
-}
-
-.hero-panel h1 {
-    font-size: 52px !important;
-    line-height: 1.2;
-}
-
-.hero-panel p {
-    font-size: 19px !important;
-}
-
-/* Dashboard cards */
-.stat-card {
-    min-height: 155px;
-    padding: 28px !important;
-    border-radius: 18px;
-}
-
-.stat-value {
-    font-size: 40px !important;
-}
-
-.stat-label {
-    font-size: 15px !important;
-}
-
-.stat-foot {
-    font-size: 14px !important;
-}
-
-/* Section headings */
-.section-heading {
-    margin-top: 45px;
-    margin-bottom: 25px;
-}
-
-.section-heading h2 {
-    font-size: 35px !important;
-}
-
-.section-heading p {
-    font-size: 17px !important;
-}
-
-/* Booking and records panels */
-.panel,
-.booking-panel,
-.records-panel {
-    padding: 32px !important;
-    border-radius: 18px;
-}
-
-.panel-title h3 {
-    font-size: 22px !important;
-}
-
-/* Form fields */
-.form-label {
-    font-size: 16px !important;
-    margin-bottom: 10px;
-}
-
-.form-control,
-.form-select {
-    min-height: 56px !important;
-    font-size: 17px !important;
-    padding: 12px 16px !important;
-    border-radius: 10px !important;
-}
-
-textarea.form-control {
-    min-height: 120px !important;
-}
-
-/* Buttons */
-button,
-.btn {
-    min-height: 48px;
-    font-size: 16px !important;
-    padding: 11px 22px !important;
-    border-radius: 9px;
-}
-
-/* Report filters */
-#reportType,
-#reportValue {
-    min-height: 56px !important;
-    font-size: 17px !important;
-}
-
-/* Booking table */
-.table {
-    font-size: 16px !important;
-    min-width: 100%;
-}
-
-.table thead th {
-    font-size: 15px !important;
-    padding: 19px 16px !important;
-    white-space: nowrap;
-}
-
-.table tbody td {
-    font-size: 15px !important;
-    padding: 19px 16px !important;
-    vertical-align: middle;
-}
-
-.table tbody tr {
-    min-height: 65px;
-}
-
-/* Table action buttons */
-.action-btn {
-    font-size: 14px !important;
-    padding: 9px 14px !important;
-}
-
-/* Confirmation dialog */
-.modal-dialog {
-    max-width: 550px;
-}
-
-.modal-title {
-    font-size: 25px !important;
-}
-
-.modal-body {
-    font-size: 17px !important;
-    padding: 28px !important;
-}
-
-/* Responsive layout */
-@media (max-width: 768px) {
-    .container,
-    .container-fluid {
-        width: 100% !important;
-    }
-
-    main,
-    .main-content {
-        padding: 20px 12px !important;
-    }
-
-    .hero-panel {
-        padding: 30px 22px !important;
-    }
-
-    .hero-panel h1 {
-        font-size: 36px !important;
-    }
-
-    .stat-card {
-        min-height: 125px;
-        padding: 20px !important;
-    }
-
-    .stat-value {
-        font-size: 30px !important;
-    }
-
-    .section-heading h2 {
-        font-size: 27px !important;
-    }
-
-    .panel,
-    .booking-panel,
-    .records-panel {
-        padding: 20px !important;
-    }
-
-    .table {
-        min-width: 850px;
-    }
-}
+/* Interactive theatre seat picker */
+.seat-picker{background:#282724;border:1px solid #e8e1d5;border-radius:18px;padding:24px;margin-top:8px}
+.seat-picker-heading{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:22px}
+.seat-picker-heading h3{font-size:1.25rem;margin:5px 0;font-weight:750;color:#222}
+.seat-picker-heading p{font-size:.88rem}
+.eyebrow{font-size:.68rem;letter-spacing:.16em;font-weight:800;color:#a17b3e}
+.seat-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.75rem;color:#68645d}
+.seat-legend span{display:flex;align-items:center;gap:6px}
+.legend-dot{width:11px;height:11px;border-radius:4px;display:inline-block;background:#fff;border:1px solid #b9b3a8}
+.legend-dot.selected{background:#bd914a;border-color:#bd914a}
+.legend-dot.booked{background:#d8d5d0;border-color:#d8d5d0}
+.screen-curve{max-width:440px;margin:0 auto 24px;text-align:center;padding:10px 10px 14px;border-top:5px solid #c6a36b;border-radius:50% 50% 0 0/35% 35% 0 0;color:#95866f;font-size:.65rem;letter-spacing:.2em;font-weight:800;box-shadow:0 -5px 12px -12px #8d744e}
+.seat-map{display:grid;grid-template-columns:repeat(10,minmax(25px,1fr));gap:9px;max-width:580px;margin:0 auto}
+.seat{border:1px solid #c9c3b8;background:#fff;color:#4b4944;border-radius:7px 7px 4px 4px;min-height:34px;font-size:.7rem;font-weight:700;transition:.15s;cursor:pointer}
+.seat:hover:not(:disabled){border-color:#bd914a;transform:translateY(-2px)}
+.seat.selected{background:#bd914a;color:#fff;border-color:#bd914a;box-shadow:0 3px 8px #bd914a44}
+.seat.booked{background:#d8d5d0;border-color:#d8d5d0;color:#888;cursor:not-allowed;text-decoration:line-through}
+.seat:disabled{opacity:1}
+.seat-row-label{grid-column:1/-1;font-size:.68rem;font-weight:800;color:#a17b3e;letter-spacing:.1em;margin:7px 0 -3px}
+.selected-seat-summary{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #e8e1d5;margin-top:22px;padding-top:15px;font-size:.82rem;color:#777}
+.selected-seat-summary strong{color:#292722}
+#seatCountStatus{font-weight:750;color:#a17b3e}
+@media(max-width:600px){.seat-picker{padding:15px}.seat-picker-heading{display:block}.seat-legend{margin-top:14px;gap:10px}.seat-map{gap:5px}.seat{min-height:29px;font-size:.61rem;border-radius:5px}}

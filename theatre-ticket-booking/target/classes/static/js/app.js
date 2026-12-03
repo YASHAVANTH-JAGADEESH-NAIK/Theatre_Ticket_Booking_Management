@@ -1,5 +1,8 @@
 const API = "/api/v1/theatre-bookings";
 let deleteTargetId = null;
+let selectedSeats = new Set();
+let bookedSeats = new Set();
+let allBookingsCache = [];
 const $ = (id) => document.getElementById(id);
 const deleteModal = new bootstrap.Modal($("deleteModal"));
 
@@ -17,7 +20,7 @@ async function request(url, options = {}) {
   if (response.status === 204) return null;
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
-    const message = Object.values(data).join(" | ") || `Request failed (${response.status})`;
+    const message = data.message || Object.values(data).join(" | ") || `Request failed (${response.status})`;
     throw new Error(message);
   }
   return data;
@@ -26,20 +29,74 @@ function updatePreview() {
   const seats = Number($("seatsBooked").value || 0);
   const price = Number($("unitPrice").value || 0);
   $("amountPreview").textContent = `Total: ${money(seats * price)}`;
+  updateSeatSummary();
+}
+function updateSeatSummary() {
+  const seats = [...selectedSeats].sort();
+  $("selectedSeatsText").textContent = seats.length ? seats.join(", ") : "None selected";
+  const required = Number($("seatsBooked").value || 0);
+  $("seatCountStatus").textContent = `${seats.length}/${required} selected`;
+  $("seatCountStatus").classList.toggle("text-danger", seats.length !== required);
+  $("seatCountStatus").classList.toggle("text-success", required > 0 && seats.length === required);
+}
+function renderSeatMap() {
+  const map = $("seatMap");
+  if (!map) return;
+  let markup = "";
+  for (let row = 0; row < 8; row++) {
+    const letter = String.fromCharCode(65 + row);
+    markup += `<div class="seat-row-label">ROW ${letter}</div>`;
+    for (let number = 1; number <= 10; number++) {
+      const seat = `${letter}${number}`;
+      const isBooked = bookedSeats.has(seat) && !selectedSeats.has(seat);
+      const isSelected = selectedSeats.has(seat);
+      markup += `<button type="button" class="seat ${isBooked ? "booked" : ""} ${isSelected ? "selected" : ""}" data-seat="${seat}" ${isBooked ? "disabled" : ""} aria-pressed="${isSelected}" aria-label="Seat ${seat}${isBooked ? ", booked" : isSelected ? ", selected" : ", available"}">${seat}</button>`;
+    }
+  }
+  map.innerHTML = markup;
+  updateSeatSummary();
+}
+async function refreshSeatAvailability() {
+  const movie = $("movieName").value;
+  const date = $("showDate").value;
+  const time = $("showTime").value;
+  if (!movie || !date || !time) {
+    bookedSeats = new Set();
+    $("seatPickerHint").textContent = "Choose a movie, date and show time to view availability.";
+    renderSeatMap();
+    return;
+  }
+  const params = new URLSearchParams({ movieName: movie, showDate: date, showTime: time });
+  if ($("bookingId").value) params.set("excludeBookingId", $("bookingId").value);
+  try {
+    const seats = await request(`${API}/seats?${params}`);
+    bookedSeats = new Set(seats || []);
+    $("seatPickerHint").textContent = `${movie} · ${date} · ${time} — grey seats are already booked.`;
+    // Clear any selections that have become unavailable.
+    selectedSeats = new Set([...selectedSeats].filter(seat => !bookedSeats.has(seat)));
+    renderSeatMap();
+  } catch (error) {
+    showAlert(`Could not load seat availability: ${error.message}`, "danger");
+  }
 }
 function clearForm() {
   $("bookingForm").reset();
   $("bookingId").value = "";
-  $("saveBtn").textContent = "Save Booking";
-  $("amountPreview").textContent = "Total: ₹0.00";
+  selectedSeats = new Set();
+  bookedSeats = new Set();
+  $("saveBtn").textContent = "Confirm booking →";
+  renderSeatMap();
+  updatePreview();
+  $("seatPickerHint").textContent = "Choose a movie, date and show time to view availability.";
 }
 function validateForm() {
   const timePattern = /^(0[1-9]|1[0-2]):[0-5][0-9]\s?(AM|PM)$/i;
   if (!$("customerName").value.trim() || !$("movieName").value.trim()) throw new Error("Customer name and movie name are required.");
   if (!$("showDate").value || $("showDate").value < new Date().toLocaleDateString("en-CA")) throw new Error("Please select today or a future show date.");
-  if (!timePattern.test($("showTime").value.trim())) throw new Error("Enter show time in hh:mm AM/PM format, e.g. 07:30 PM.");
+  if (!timePattern.test($("showTime").value.trim())) throw new Error("Select a valid show time.");
   const seats = Number($("seatsBooked").value), price = Number($("unitPrice").value);
   if (!Number.isInteger(seats) || seats < 1 || seats > 20) throw new Error("Seats must be a whole number from 1 to 20.");
+  if (selectedSeats.size !== seats) throw new Error(`Please select exactly ${seats} seats. You have selected ${selectedSeats.size}.`);
   if (!Number.isFinite(price) || price <= 0) throw new Error("Price per seat must be greater than zero.");
 }
 function formPayload() {
@@ -49,20 +106,21 @@ function formPayload() {
     showDate: $("showDate").value,
     showTime: $("showTime").value.trim().toUpperCase(),
     seatsBooked: Number($("seatsBooked").value),
+    seatNumbers: [...selectedSeats].sort(),
     unitPrice: Number($("unitPrice").value)
   };
 }
 function renderRows(bookings) {
   $("visibleBookings").textContent = bookings.length;
   if (!bookings.length) {
-    $("bookingRows").innerHTML = '<tr><td colspan="9" class="text-center text-muted py-4">No bookings found.</td></tr>';
+    $("bookingRows").innerHTML = '<tr><td colspan="10" class="text-center text-muted py-4">No bookings found.</td></tr>';
     return;
   }
   $("bookingRows").innerHTML = bookings.map(b => `
     <tr>
       <td>${b.bookingId}</td><td>${escapeHtml(b.customerName)}</td><td>${escapeHtml(b.movieName)}</td>
       <td>${escapeHtml(b.showDate)}</td><td>${escapeHtml(b.showTime)}</td><td>${b.seatsBooked}</td>
-      <td>${money(b.unitPrice)}</td><td class="fw-semibold">${money(b.totalAmount)}</td>
+      <td>${escapeHtml((b.seatNumbers || []).join(", ") || "Not assigned")}</td><td>${money(b.unitPrice)}</td><td class="fw-semibold">${money(b.totalAmount)}</td>
       <td class="text-nowrap"><button class="btn btn-sm btn-outline-primary action-btn me-1" data-edit="${b.bookingId}">Edit</button><button class="btn btn-sm btn-outline-danger action-btn" data-delete="${b.bookingId}">Cancel</button></td>
     </tr>`).join("");
 }
@@ -71,11 +129,23 @@ function updateStats(bookings) {
   $("totalSeats").textContent = bookings.reduce((sum, b) => sum + Number(b.seatsBooked), 0);
   $("totalRevenue").textContent = money(bookings.reduce((sum, b) => sum + Number(b.totalAmount), 0));
 }
+function refreshReportSuggestions() {
+  const type = $("reportType").value;
+  const values = type === "movie" ? allBookingsCache.map(b => b.movieName)
+    : type === "customer" ? allBookingsCache.map(b => b.customerName)
+    : type === "time" ? allBookingsCache.map(b => b.showTime) : [];
+  const uniqueValues = [...new Set(values.filter(Boolean).map(value => String(value).trim()))]
+    .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
+  $("reportValueOptions").innerHTML = uniqueValues
+    .map(value => `<option value="${escapeHtml(value)}"></option>`).join("");
+}
 async function loadAll() {
   try {
     const bookings = await request(API);
-    renderRows(bookings);
-    updateStats(bookings);
+    allBookingsCache = bookings || [];
+    refreshReportSuggestions();
+    renderRows(allBookingsCache);
+    updateStats(allBookingsCache);
   } catch (error) { showAlert(error.message, "danger"); }
 }
 async function runReport() {
@@ -88,8 +158,8 @@ async function runReport() {
     if (type === "date") { endpoint = "date"; params.set("showDate", value); }
     if (type === "movie") { endpoint = "movie"; params.set("movieName", value); }
     if (type === "customer") { endpoint = "customer"; params.set("customerName", value); }
-    const bookings = await request(`${API}/reports/${endpoint}?${params}`);
-    renderRows(bookings);
+    if (type === "time") { endpoint = "time"; params.set("showTime", value); }
+    renderRows(await request(`${API}/reports/${endpoint}?${params}`));
   } catch (error) { showAlert(error.message, "danger"); }
 }
 $("bookingForm").addEventListener("submit", async (event) => {
@@ -99,10 +169,23 @@ $("bookingForm").addEventListener("submit", async (event) => {
     const id = $("bookingId").value;
     const url = id ? `${API}/${id}` : API;
     await request(url, { method: id ? "PUT" : "POST", body: JSON.stringify(formPayload()) });
-    showAlert(id ? "Booking updated successfully." : "Booking created successfully.");
+    showAlert(id ? "Booking updated successfully." : `Booking confirmed! Seats: ${[...selectedSeats].sort().join(", ")}`);
     clearForm();
     await loadAll();
   } catch (error) { showAlert(error.message, "danger"); }
+});
+$("seatMap").addEventListener("click", event => {
+  const button = event.target.closest("[data-seat]");
+  if (!button || button.disabled) return;
+  const seat = button.dataset.seat;
+  if (selectedSeats.has(seat)) selectedSeats.delete(seat);
+  else {
+    const required = Number($("seatsBooked").value || 0);
+    if (!required) { showAlert("Enter the number of seats first.", "warning"); return; }
+    if (selectedSeats.size >= required) { showAlert(`You can select only ${required} seats.`, "warning"); return; }
+    selectedSeats.add(seat);
+  }
+  renderSeatMap();
 });
 $("bookingRows").addEventListener("click", async (event) => {
   const editId = event.target.dataset.edit;
@@ -117,7 +200,10 @@ $("bookingRows").addEventListener("click", async (event) => {
       $("showTime").value = b.showTime;
       $("seatsBooked").value = b.seatsBooked;
       $("unitPrice").value = b.unitPrice;
-      $("saveBtn").textContent = "Update Booking";
+      selectedSeats = new Set(b.seatNumbers || []);
+      $("saveBtn").textContent = "Update booking →";
+      await refreshSeatAvailability();
+      renderSeatMap();
       updatePreview();
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) { showAlert(error.message, "danger"); }
@@ -139,120 +225,30 @@ $("confirmDeleteBtn").addEventListener("click", async () => {
 $("newBookingBtn").addEventListener("click", () => { clearForm(); $("customerName").focus(); });
 $("clearBtn").addEventListener("click", clearForm);
 $("filterBtn").addEventListener("click", runReport);
-$("resetBtn").addEventListener("click", () => { $("reportType").value = "all"; $("reportValue").value = ""; loadAll(); });
+$("resetBtn").addEventListener("click", () => { $("reportType").value = "all"; $("reportValue").value = ""; $("reportType").dispatchEvent(new Event("change")); loadAll(); });
 $("refreshBtn").addEventListener("click", loadAll);
-$("seatsBooked").addEventListener("input", updatePreview);
+$("seatsBooked").addEventListener("input", () => {
+  const required = Number($("seatsBooked").value || 0);
+  if (selectedSeats.size > required) selectedSeats = new Set([...selectedSeats].slice(0, required));
+  updatePreview(); renderSeatMap();
+});
 $("unitPrice").addEventListener("input", updatePreview);
+["movieName", "showDate", "showTime"].forEach(id => $(id).addEventListener("change", async () => {
+  selectedSeats = new Set();
+  await refreshSeatAvailability();
+}));
 $("reportType").addEventListener("change", () => {
-  $("reportValue").type = $("reportType").value === "date" ? "date" : "text";
-  $("reportValue").placeholder = $("reportType").value === "date" ? "Choose show date" : "Enter report value";
-  $("reportValueWrap").style.visibility = $("reportType").value === "all" ? "hidden" : "visible";
+  const type = $("reportType").value;
+  $("reportValue").type = type === "date" ? "date" : "text";
+  $("reportValue").value = "";
+  $("reportValue").placeholder = type === "date" ? "Choose show date"
+    : type === "movie" ? "Choose or enter movie name"
+    : type === "customer" ? "Choose or enter customer name"
+    : type === "time" ? "Choose or enter show time" : "Select or enter report value";
+  $("reportValueWrap").style.visibility = type === "all" ? "hidden" : "visible";
+  $("reportValue").setAttribute("list", type === "movie" || type === "customer" || type === "time" ? "reportValueOptions" : "");
+  refreshReportSuggestions();
 });
 $("reportType").dispatchEvent(new Event("change"));
+renderSeatMap();
 loadAll();
-
-
-// DYNAMIC REPORT VALUE DROPDOWN
-
-const reportType = document.getElementById("reportType");
-const reportValue = document.getElementById("reportValue");
-
-function updateReportDropdown() {
-
-    const type = reportType.value;
-
-    reportValue.innerHTML = "";
-
-    if (type === "all") {
-
-        reportValue.innerHTML =
-            '<option value="">All bookings</option>';
-
-        reportValue.disabled = true;
-        return;
-    }
-
-    reportValue.disabled = false;
-
-    let options = new Set();
-
-    // Get available values from booking records table
-    const rows = document.querySelectorAll(
-        "#bookingRows tr"
-    );
-
-    rows.forEach(row => {
-
-        const cells = row.querySelectorAll("td");
-
-        if (cells.length < 9) return;
-
-        let value = "";
-
-        if (type === "customer") {
-            value = cells[1].textContent.trim();
-        }
-
-        else if (type === "movie") {
-            value = cells[2].textContent.trim();
-        }
-
-        else if (type === "date") {
-            value = cells[3].textContent.trim();
-        }
-
-        if (value && value !== "-") {
-            options.add(value);
-        }
-
-    });
-
-    const placeholder = {
-        date: "Select booking date",
-        movie: "Select movie",
-        customer: "Select customer"
-    };
-
-    reportValue.innerHTML =
-        `<option value="">${placeholder[type] || "Select value"}</option>`;
-
-    [...options].sort().forEach(value => {
-
-        const option = document.createElement("option");
-
-        option.value = value;
-        option.textContent = value;
-
-        reportValue.appendChild(option);
-
-    });
-
-    if (options.size === 0) {
-
-        reportValue.innerHTML =
-            '<option value="">No records available</option>';
-
-    }
-
-}
-
-// Update dropdown when report type changes
-reportType.addEventListener(
-    "change",
-    updateReportDropdown
-);
-
-// Update after refreshing booking records
-const bookingTable = document.getElementById("bookingRows");
-
-const observer = new MutationObserver(() => {
-    updateReportDropdown();
-});
-
-observer.observe(bookingTable, {
-    childList: true,
-    subtree: true
-});
-
-// Initial dropdown
-updateReportDropdown();

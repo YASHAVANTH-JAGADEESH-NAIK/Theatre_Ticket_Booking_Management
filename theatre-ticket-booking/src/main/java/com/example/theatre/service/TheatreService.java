@@ -9,6 +9,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
+import java.util.LinkedHashSet;
 
 @Service
 @Transactional
@@ -26,12 +28,14 @@ public class TheatreService {
 
     public TheatreBooking create(TheatreBookingRequest request) {
         TheatreBooking booking = new TheatreBooking();
+        validateSeats(request, null);
         applyRequest(booking, request);
         return repository.save(booking);
     }
 
     public TheatreBooking update(Integer id, TheatreBookingRequest request) {
         TheatreBooking booking = getById(id);
+        validateSeats(request, id);
         applyRequest(booking, request);
         return repository.save(booking);
     }
@@ -54,12 +58,36 @@ public class TheatreService {
         return repository.findByCustomerNameContainingIgnoreCase(customer);
     }
 
+    @Transactional(readOnly = true)
+    public List<TheatreBooking> byTime(String showTime) {
+        return repository.findByShowTimeContainingIgnoreCase(showTime);
+    }
+
+    @Transactional(readOnly = true)
+    public Set<String> bookedSeats(String movie, LocalDate date, String time, Integer excludeBookingId) {
+        Set<String> seats = new LinkedHashSet<>();
+        for (TheatreBooking booking : repository.findByMovieNameIgnoreCaseAndShowDateAndShowTimeIgnoreCase(movie, date, time)) {
+            if (excludeBookingId == null || !excludeBookingId.equals(booking.getBookingId())) seats.addAll(booking.getSeatNumbers());
+        }
+        return seats;
+    }
+
+    private void validateSeats(TheatreBookingRequest request, Integer excludeBookingId) {
+        if (request.getSeatNumbers() == null || request.getSeatNumbers().size() != request.getSeatsBooked())
+            throw new IllegalArgumentException("Please select exactly " + request.getSeatsBooked() + " seats.");
+        Set<String> booked = bookedSeats(request.getMovieName(), request.getShowDate(), request.getShowTime(), excludeBookingId);
+        Set<String> conflicts = new LinkedHashSet<>(request.getSeatNumbers());
+        conflicts.retainAll(booked);
+        if (!conflicts.isEmpty()) throw new IllegalArgumentException("These seats are already booked: " + String.join(", ", conflicts));
+    }
+
     private void applyRequest(TheatreBooking booking, TheatreBookingRequest request) {
         booking.setCustomerName(request.getCustomerName().trim());
         booking.setMovieName(request.getMovieName().trim());
         booking.setShowDate(request.getShowDate());
         booking.setShowTime(request.getShowTime().trim().toUpperCase());
         booking.setSeatsBooked(request.getSeatsBooked());
+        booking.setSeatNumbers(request.getSeatNumbers());
         booking.setUnitPrice(request.getUnitPrice());
         booking.setTotalAmount(request.getUnitPrice().multiply(BigDecimal.valueOf(request.getSeatsBooked())));
     }

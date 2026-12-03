@@ -3,6 +3,7 @@ package com.example.theatre.dto;
 import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Set;
 
 public class TheatreBookingRequest {
     @NotBlank @Size(max = 100)
@@ -16,6 +17,7 @@ public class TheatreBookingRequest {
     private String showTime;
     @NotNull @Min(1) @Max(20)
     private Integer seatsBooked;
+    @NotNull @Size(min = 1, max = 20) private Set<@NotBlank @Pattern(regexp = "[A-Z]{1,2}[0-9]{1,2}") String> seatNumbers;
     @NotNull @DecimalMin("0.01") @Digits(integer = 8, fraction = 2)
     private BigDecimal unitPrice;
 
@@ -29,6 +31,8 @@ public class TheatreBookingRequest {
     public void setShowTime(String showTime) { this.showTime = showTime; }
     public Integer getSeatsBooked() { return seatsBooked; }
     public void setSeatsBooked(Integer seatsBooked) { this.seatsBooked = seatsBooked; }
+    public Set<String> getSeatNumbers() { return seatNumbers; }
+    public void setSeatNumbers(Set<String> seatNumbers) { this.seatNumbers = seatNumbers; }
     public BigDecimal getUnitPrice() { return unitPrice; }
     public void setUnitPrice(BigDecimal unitPrice) { this.unitPrice = unitPrice; }
 }
