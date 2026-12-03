@@ -1,118 +1,257 @@
-🎬 Theatre Ticket Booking Management System
+# 🎬 Theatre Ticket Booking Management System
 
-A full-stack Theatre Ticket Booking Management System built using Spring Boot 3, Java 17, MySQL, Spring Data JPA, Bootstrap 5, and Vanilla JavaScript.
+<p align="center">
+  <img src="https://img.shields.io/badge/Spring%20Boot-3.2.3-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" />
+  <img src="https://img.shields.io/badge/Java-17-orange?style=for-the-badge&logo=openjdk&logoColor=white" />
+  <img src="https://img.shields.io/badge/MySQL-8.0-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
+  <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white" />
+</p>
 
-The application provides an interactive theatre booking experience where users can select movies, choose show dates and times, view available seats, reserve tickets, and generate booking reports through a responsive dashboard.
+<p align="center">
+  A modern, responsive web-based theatre ticket booking management application built using Spring Boot, MySQL, Spring Data JPA, Bootstrap 5, and Vanilla JavaScript.
+</p>
 
-📸 Application Screenshots
-1. Home Dashboard
+<p align="center">
+  <b>Manage bookings • Select seats • Calculate ticket prices • Generate reports</b>
+</p>
 
-The dashboard provides an overview of theatre bookings with summary cards and booking management options.
+---
 
-!Home Dashboard
+## 📌 Project Overview
 
-2. Ticket Booking & Seat Selection
+The **Theatre Ticket Booking Management System** is a full-stack web application designed to simplify and automate theatre ticket booking operations.
 
-Users can select a movie, show date, show time, and preferred seats using an interactive theatre seat layout.
+The application provides an interactive dashboard where users can create and manage movie bookings, select seats from a visual theatre layout, calculate booking amounts automatically, and generate reports based on movie names, show dates, and customer details.
 
-!Ticket Booking
+It uses Spring Boot for backend processing, MySQL for persistent data storage, and a responsive Bootstrap-based frontend.
 
-3. Booking Reports
+## 🖥️ Application Screenshots
 
-View and filter booking information using date, movie name, and customer name.
+### 1. Home Dashboard
 
-!Booking Reports
+The dashboard provides an overview of the booking system, including booking statistics and quick access to booking management features.
 
-✨ Key Features
-🎟️ Ticket Booking Management
-Create new theatre ticket bookings.
-View all existing bookings.
-Update booking details.
-Cancel bookings.
-Automatically calculate the total ticket amount.
-💺 Interactive Seat Selection
-Interactive 8-row × 10-seat theatre layout (A1–H10).
-Real-time seat availability for the selected movie, date, and show time.
-Visual distinction between available, selected, and booked seats.
-Prevents duplicate seat reservations.
-Ensures the selected seat count matches the ticket quantity.
-Backend seat availability validation during booking and updating.
-📊 Booking Reports
+![Home Dashboard](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/theatre-ticket-booking/home_detail.png)
 
-Generate booking reports based on:
+### 2. Ticket Booking & Seat Selection
 
-Show date.
-Movie name.
-Customer name.
-📈 Dashboard
-Total bookings overview.
-Booking summary cards.
-Responsive booking management table.
-Easy navigation and user-friendly interface.
-🔒 Backend Validation
-Server-side request validation.
-JSON error responses.
-Duplicate seat booking prevention.
-Automatic total amount calculation.
-Persistent data storage using MySQL.
-🛠️ Technology Stack
-Technology	Purpose
-Java 17	Backend programming language
-Spring Boot 3.2.3	Backend application framework
-Spring Data JPA	Database operations
-Hibernate	ORM and table management
-MySQL 8.x	Relational database
-Maven	Dependency management
-HTML5	Frontend structure
-CSS3	Styling
-Bootstrap 5	Responsive UI
-Vanilla JavaScript	Frontend functionality
-REST API	Client-server communication
-Eclipse IDE	Development environment
-📋 Prerequisites
+Users can select movies, show dates, show times, and seats using an interactive theatre seating layout. Selected seats are highlighted, while already-booked seats are disabled.
 
-Make sure the following software is installed:
+![Booking and Seat Selection](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/theatre-ticket-booking/booking.png)
 
-JDK 17
-Eclipse IDE for Enterprise Java and Web Developers
-Maven
-MySQL Server 8.x
-MySQL Workbench (optional)
-🚀 Installation and Setup
-Step 1: Clone the Repository
+### 3. Booking Reports
 
-Open your terminal and execute:
+Generate and view booking reports using different filters, including show date, movie name, and customer name.
 
-bash
+![Booking Reports](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/theatre-ticket-booking/report.png)
+
+---
+
+## ✨ Key Features
+
+### 🎟️ Booking Management
+- Create new theatre ticket bookings.
+- View all existing bookings.
+- Update booking information.
+- Cancel existing bookings.
+- Automatically generate booking totals.
+- Store booking details permanently in MySQL.
+
+### 💺 Interactive Seat Selection
+- Visual theatre seating layout with 8 rows and 10 seats per row.
+- Seat selection from A1 to H10.
+- Display available and already-booked seats.
+- Highlight selected seats.
+- Prevent customers from selecting unavailable seats.
+- Validate the selected seat count against ticket quantity.
+- Save selected seat numbers with booking records.
+- Backend seat availability verification during booking creation and updates.
+
+### 💰 Automatic Price Calculation
+
+The system automatically calculates the total booking amount.
+
+**Formula:**
+
+`Total Amount = Number of Seats × Price Per Seat`
+
+The calculation is handled by the backend to maintain accurate booking records.
+
+### 📊 Booking Reports
+- Search bookings by show date.
+- Filter bookings by movie name.
+- Find bookings by customer name.
+- View booking information in an organized table.
+
+### 📱 Responsive User Interface
+- Modern Bootstrap 5 dashboard.
+- Mobile-friendly layout.
+- Interactive booking forms.
+- Organized booking tables.
+- Booking confirmation and cancellation functionality.
+
+### 🔒 Backend Validation
+- Input validation.
+- Seat availability verification.
+- Duplicate seat booking prevention.
+- Centralized exception handling.
+- Structured JSON error responses.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Java 17 | Backend programming |
+| Spring Boot 3.2.3 | Application framework |
+| Spring Data JPA | Database operations |
+| Hibernate | ORM and table management |
+| MySQL 8.x | Database |
+| Maven | Dependency management |
+| HTML5 | Frontend structure |
+| CSS3 | Styling |
+| Bootstrap 5 | Responsive UI |
+| Vanilla JavaScript | Frontend functionality |
+| REST API | Client-server communication |
+| Eclipse IDE | Development environment |
+
+---
+
+## 🏗️ System Architecture
+
+The application follows a layered architecture to separate frontend, business logic, and database operations.
+
+```text
+             USER / BROWSER
+                    |
+                    |
+          HTML + CSS + Bootstrap
+                    |
+                    |
+             Vanilla JavaScript
+                    |
+                    |
+                REST API
+                    |
+                    |
+             CONTROLLER LAYER
+                    |
+                    |
+               SERVICE LAYER
+                    |
+                    |
+             REPOSITORY LAYER
+                    |
+                    |
+             SPRING DATA JPA
+                    |
+                    |
+              MYSQL DATABASE
+```
+
+### Application Layers
+
+| Layer | Responsibility |
+|---|---|
+| Controller | Handles HTTP requests and responses |
+| Service | Implements booking and business logic |
+| Repository | Performs database operations |
+| Entity | Represents database tables |
+| DTO | Transfers booking data |
+| Exception | Handles application errors |
+| Frontend | Provides user interaction |
+
+---
+
+## 📂 Project Structure
+
+```text
+theatre-ticket-booking/
+│
+├── pom.xml
+├── README.md
+│
+└── src/
+    └── main/
+        │
+        ├── java/com/example/theatre/
+        │   │
+        │   ├── TheatreTicketBookingApplication.java
+        │   │
+        │   ├── controller/
+        │   │
+        │   ├── dto/
+        │   │
+        │   ├── entity/
+        │   │
+        │   ├── exception/
+        │   │
+        │   ├── repository/
+        │   │
+        │   └── service/
+        │
+        └── resources/
+            │
+            ├── application.properties
+            │
+            └── static/
+                ├── index.html
+                │
+                ├── css/
+                │   └── style.css
+                │
+                └── js/
+                    └── app.js
+```
+
+---
+
+## ⚙️ Installation and Setup
+
+### Prerequisites
+
+Install the following software before running the application:
+
+- [Java JDK 17](https://www.oracle.com/java/technologies/javase/jdk17-archive-downloads.html)
+- [Eclipse IDE](https://www.eclipse.org/downloads/)
+- [MySQL Server 8.x](https://dev.mysql.com/downloads/mysql/)
+- [MySQL Workbench](https://dev.mysql.com/downloads/workbench/)
+- [Apache Maven](https://maven.apache.org/download.cgi)
+
+### Step 1: Clone the Repository
+
+Open Command Prompt or Terminal and execute:
+
+```bash
 git clone https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management.git
-
+```
 
 Navigate to the project directory:
 
-bash
-cd Theatre_Ticket_Booking_Management
+```bash
+cd Theatre_Ticket_Booking_Management/theatre-ticket-booking
+```
 
-Step 2: Create the MySQL Database
+### Step 2: Create MySQL Database
 
-Open MySQL Workbench or MySQL Command Line and execute:
+Open MySQL Workbench and execute:
 
-sql
+```sql
 CREATE DATABASE theatre_booking_db;
+```
 
+The application automatically creates and updates the required database tables through Hibernate.
 
-The application automatically creates and updates the required database tables using Hibernate.
-
-Step 3: Configure Database Credentials
+### Step 3: Configure Database Credentials
 
 Open:
 
-text
-src/main/resources/application.properties
-
+`src/main/resources/application.properties`
 
 Configure your MySQL credentials:
 
-properties
+```properties
 spring.datasource.url=jdbc:mysql://localhost:3306/theatre_booking_db
 spring.datasource.username=root
 spring.datasource.password=root
@@ -120,75 +259,87 @@ spring.datasource.password=root
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 
+server.port=8080
+```
 
-Note: Change the username and password according to your local MySQL configuration. Do not commit real database credentials to GitHub.
+**Important:** Replace the username and password with your actual MySQL credentials.
 
-Step 4: Import the Project into Eclipse
-Open Eclipse IDE.
-Select File → Import.
-Choose Maven → Existing Maven Projects.
-Click Next.
-Browse to the cloned project directory.
-Select the pom.xml file.
-Click Finish.
-Wait for Maven dependencies to download.
+If your MySQL root password is blank, use:
 
-If dependencies are not resolved:
+```properties
+spring.datasource.password=
+```
 
-Right-click the project.
-Select Maven → Update Project.
-Enable Force Update of Snapshots/Releases.
-Click OK.
-Step 5: Run the Application
+### Step 4: Import into Eclipse
 
-Locate the main application class:
+1. Open Eclipse IDE.
+2. Select **File → Import**.
+3. Select **Maven → Existing Maven Projects**.
+4. Browse to the extracted `theatre-ticket-booking` folder.
+5. Select the `pom.xml` file.
+6. Click **Finish**.
+7. Wait for Maven dependencies to download.
+8. Open `TheatreTicketBookingApplication.java`.
 
-text
-TheatreTicketBookingApplication.java
+### Step 5: Run the Application
 
+Right-click `TheatreTicketBookingApplication.java`.
 
-Right-click the file and select:
+Select:
 
-Run As → Java Application
+**Run As → Java Application**
 
-Alternatively, use Run As → Spring Boot App if Spring Tools is installed.
+Alternatively, run using Maven:
 
-Step 6: Open the Application
+```bash
+mvn spring-boot:run
+```
 
-Once Spring Boot starts successfully, open your browser:
+Wait until Spring Boot successfully starts.
 
-Application	URL
-Theatre Booking Dashboard	http://localhost:8080/
-Booking REST API	http://localhost:8080/api/v1/theatre-bookings
+### Step 6: Open the Application
 
-Keep the Spring Boot application running while accessing the frontend.
+Open your browser and visit:
 
-🔌 REST API Documentation
+| Application | URL |
+|---|---|
+| Main Dashboard | http://localhost:8080/ |
+| Booking REST API | http://localhost:8080/api/v1/theatre-bookings |
+
+---
+
+## 🔗 REST API Documentation
 
 Base URL:
 
-text
+```text
 http://localhost:8080/api/v1/theatre-bookings
+```
 
-Booking Management APIs
-HTTP Method	Endpoint	Description
-GET	/	Retrieve all bookings
-GET	/{id}	Retrieve booking by ID
-POST	/	Create a new booking
-PUT	/{id}	Update an existing booking
-DELETE	/{id}	Cancel a booking
-Booking Report APIs
-HTTP Method	Endpoint	Description
-GET	/reports/date?showDate=2026-12-01	Generate report by date
-GET	/reports/movie?movieName=Interstellar	Generate report by movie
-GET	/reports/customer?customerName=Yash	Generate report by customer
-Sample Booking Request
+### Booking Endpoints
 
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Retrieve all bookings |
+| GET | `/{id}` | Retrieve booking by ID |
+| POST | `/` | Create a new booking |
+| PUT | `/{id}` | Update an existing booking |
+| DELETE | `/{id}` | Cancel a booking |
+| GET | `/reports/date?showDate=2026-12-01` | Generate date-based report |
+| GET | `/reports/movie?movieName=Interstellar` | Generate movie-based report |
+| GET | `/reports/customer?customerName=Yash` | Generate customer-based report |
+
+### Sample POST Request
+
+**Endpoint:**
+
+```http
 POST /api/v1/theatre-bookings
+```
 
-Request Body:
+**Request Body:**
 
-json
+```json
 {
   "customerName": "Yash Naik",
   "movieName": "Interstellar",
@@ -197,124 +348,114 @@ json
   "seatsBooked": 2,
   "unitPrice": 180.00
 }
+```
 
+**Automatic Calculation:**
 
-The backend automatically calculates:
+```text
+Seats Booked : 2
+Price/Seat   : ₹180
+Total Amount : ₹360
+```
 
-text
-Total Amount = Seats Booked × Unit Price
+The backend calculates `totalAmount` automatically. It should not be supplied in the request body.
 
-Total Amount = 2 × 180.00
+---
 
-Total Amount = 360.00
+## 💺 Seat Booking Workflow
 
+The application uses an interactive seat selection process.
 
-The totalAmount field is calculated by the backend and does not need to be supplied in the request.
+1. Select a movie.
+2. Choose the show date.
+3. Select the show time.
+4. View the theatre seating layout.
+5. Select the required available seats.
+6. Confirm that the selected seat count matches the ticket quantity.
+7. Submit the booking.
+8. The backend verifies seat availability.
+9. Save the booking and seat numbers in MySQL.
 
-💺 Seat Booking Workflow
+**Theatre Layout:** 8 rows × 10 seats (A1–H10).
 
-The interactive seat selection feature follows this workflow:
+**Note:** Existing bookings created before the seat-selection feature do not have historical seat assignments. These bookings are displayed as "Not assigned".
 
-Select the movie.
-Choose the show date.
-Select the show time.
-View the theatre seat layout.
-Choose available seats.
-Enter customer details and ticket quantity.
-Confirm the booking.
+---
 
-Seat availability rules:
+## 🗄️ Database Management
 
-Available seats can be selected.
-Selected seats are highlighted.
-Already-booked seats are disabled.
-The number of selected seats must match the ticket quantity.
-The backend revalidates seat availability before saving or updating a booking.
+The application uses MySQL with Spring Data JPA and Hibernate.
 
-Note: The current theatre layout contains 8 rows and 10 seats per row (A1–H10). Existing bookings created before seat selection was introduced will display as "Not assigned" because historical seat numbers cannot be reconstructed automatically.
+**Database Name:**
 
-📁 Project Structure
-text
-Theatre_Ticket_Booking_Management/
-│
-├── theatre-ticket-booking/
-│   │
-│   ├── pom.xml
-│   ├── README.md
-│   │
-│   └── src/
-│       └── main/
-│           │
-│           ├── java/
-│           │   └── com/example/theatre/
-│           │       │
-│           │       ├── TheatreTicketBookingApplication.java
-│           │       ├── controller/
-│           │       ├── dto/
-│           │       ├── entity/
-│           │       ├── exception/
-│           │       ├── repository/
-│           │       └── service/
-│           │
-│           └── resources/
-│               │
-│               ├── application.properties
-│               │
-│               └── static/
-│                   ├── index.html
-│                   ├── css/
-│                   │   └── style.css
-│                   └── js/
-│                       └── app.js
-│
-└── README.md
+```text
+theatre_booking_db
+```
 
-⚙️ Business Logic
-Automatic Total Calculation
+**Main Table:**
 
-The total booking amount is calculated using:
+```text
+theatre_bookings
+```
 
-java
-totalAmount = seatsBooked * unitPrice;
+Hibernate automatically manages table creation and schema updates using:
 
-Database Management
-MySQL stores all booking information.
-Spring Data JPA handles database interactions.
-Hibernate automatically creates and updates database tables.
-Booking information persists even after application restarts.
-Seat Reservation Validation
+```properties
+spring.jpa.hibernate.ddl-auto=update
+```
 
-The backend checks seat availability for the corresponding movie, show date, and show time before completing a booking. This prevents duplicate reservations when multiple users attempt to book the same seats.
+---
 
-🐛 Troubleshooting
-Problem	Solution
-Access denied for MySQL root user	Verify MySQL username and password
-Communications link failure	Ensure MySQL Server is running on port 3306
-Port 8080 already in use	Stop the other application or change server.port
-Java version error	Configure Eclipse to use JDK 17
-Maven dependencies unresolved	Run Maven → Update Project
-Database not found	Create theatre_booking_db before starting the application
-🔮 Future Enhancements
+## 🐛 Troubleshooting
 
-Potential improvements for future versions:
+| Problem | Solution |
+|---|---|
+| MySQL Access Denied | Verify MySQL username and password |
+| Communications Link Failure | Ensure MySQL Server is running on port 3306 |
+| Port 8080 Already in Use | Change `server.port` in application.properties |
+| Java Version Error | Configure Eclipse to use JDK 17 |
+| Maven Dependencies Error | Run Maven → Update Project |
+| Seat Already Booked | Refresh the seat layout and select available seats |
 
-User authentication and role-based access.
-Online payment gateway integration.
-Email and SMS booking confirmations.
-PDF ticket generation.
-Multiple theatre and screen management.
-Movie poster integration.
-Advanced analytics and revenue reports.
-👨‍💻 Developer
+---
 
-Yashavanth Jagadeesh Naik
+## 🚀 Future Enhancements
 
-GitHub: YASHAVANTH-JAGADEESH-NAIK
+Potential improvements for future versions include:
 
-Project: Theatre Ticket Booking Management System
+- User registration and login.
+- Admin dashboard and role-based access.
+- Online payment integration.
+- Email and SMS booking confirmations.
+- Multiple theatre management.
+- Movie and show schedule management.
+- PDF ticket generation.
+- QR code-based ticket verification.
 
-📄 License
+---
 
-This project is developed for educational and learning purposes.
+## 👨‍💻 Developer
 
-⭐ If you find this project useful, consider giving the repository a star!
+**Yashavanth Jagadeesh Naik**
+
+Computer Science and Engineering Student
+
+GitHub: [@YASHAVANTH-JAGADEESH-NAIK](https://github.com/YASHAVANTH-JAGADEESH-NAIK)
+
+Project Repository: [Theatre Ticket Booking Management System](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management)
+
+---
+
+## 📄 License
+
+This project is developed for educational and academic purposes.
+
+---
+
+<p align="center">
+  <b>🎬 Theatre Ticket Booking Management System</b>
+  <br/>
+  Built with Java, Spring Boot, MySQL and Bootstrap.
+  <br/><br/>
+  ⭐ If you find this project useful, consider giving it a star on GitHub!
+</p>
