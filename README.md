@@ -37,13 +37,19 @@ The dashboard provides an overview of the booking system, including booking stat
 
 Users can select movies, show dates, show times, and seats using an interactive theatre seating layout. Selected seats are highlighted, while already-booked seats are disabled.
 
-![Booking and Seat Selection](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/theatre-ticket-booking/booking.png)
+![Booking and Seat Selection](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/screenshots/Screenshot%202026-12-03%20105631.png)
 
 ### 3. Booking Reports
 
 Generate and view booking reports using different filters, including show date, movie name, and customer name.
 
-![Booking Reports](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/theatre-ticket-booking/report.png)
+![Booking Reports](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/screenshots/Screenshot%202026-12-03%20110723.png)
+
+### 4. Seat Selection
+
+Select the deisred seat in the theatre and shows booked seat at that date.
+
+![Seat Selection](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/screenshots/seatselection.png)
 
 ---
 
