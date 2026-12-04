@@ -4,6 +4,19 @@ let selectedSeats = new Set();
 let bookedSeats = new Set();
 let allBookingsCache = [];
 const $ = (id) => document.getElementById(id);
+
+function getMovieName() {
+  return $("movieName").value === "Other"
+    ? $("otherMovieName").value.trim()
+    : $("movieName").value.trim();
+}
+
+function syncOtherMovieField() {
+  const isOther = $("movieName").value === "Other";
+  $("otherMovieName").style.display = isOther ? "block" : "none";
+  $("otherMovieName").required = isOther;
+  if (!isOther) $("otherMovieName").value = "";
+}
 const deleteModal = new bootstrap.Modal($("deleteModal"));
 
 function money(value) {
@@ -57,7 +70,7 @@ function renderSeatMap() {
   updateSeatSummary();
 }
 async function refreshSeatAvailability() {
-  const movie = $("movieName").value;
+  const movie = getMovieName();
   const date = $("showDate").value;
   const time = $("showTime").value;
   if (!movie || !date || !time) {
@@ -81,6 +94,7 @@ async function refreshSeatAvailability() {
 }
 function clearForm() {
   $("bookingForm").reset();
+  syncOtherMovieField();
   $("bookingId").value = "";
   selectedSeats = new Set();
   bookedSeats = new Set();
@@ -91,7 +105,7 @@ function clearForm() {
 }
 function validateForm() {
   const timePattern = /^(0[1-9]|1[0-2]):[0-5][0-9]\s?(AM|PM)$/i;
-  if (!$("customerName").value.trim() || !$("movieName").value.trim()) throw new Error("Customer name and movie name are required.");
+  if (!$("customerName").value.trim() || !getMovieName()) throw new Error("Customer name and movie name are required.");
   if (!$("showDate").value || $("showDate").value < new Date().toLocaleDateString("en-CA")) throw new Error("Please select today or a future show date.");
   if (!timePattern.test($("showTime").value.trim())) throw new Error("Select a valid show time.");
   const seats = Number($("seatsBooked").value), price = Number($("unitPrice").value);
@@ -102,7 +116,7 @@ function validateForm() {
 function formPayload() {
   return {
     customerName: $("customerName").value.trim(),
-    movieName: $("movieName").value.trim(),
+    movieName: getMovieName(),
     showDate: $("showDate").value,
     showTime: $("showTime").value.trim().toUpperCase(),
     seatsBooked: Number($("seatsBooked").value),
@@ -195,7 +209,11 @@ $("bookingRows").addEventListener("click", async (event) => {
       const b = await request(`${API}/${editId}`);
       $("bookingId").value = b.bookingId;
       $("customerName").value = b.customerName;
-      $("movieName").value = b.movieName;
+      const movieSelect = $("movieName");
+      const movieExists = [...movieSelect.options].some(option => option.value === b.movieName);
+      movieSelect.value = movieExists ? b.movieName : "Other";
+      syncOtherMovieField();
+      if (!movieExists) $("otherMovieName").value = b.movieName;
       $("showDate").value = b.showDate;
       $("showTime").value = b.showTime;
       $("seatsBooked").value = b.seatsBooked;
@@ -233,7 +251,18 @@ $("seatsBooked").addEventListener("input", () => {
   updatePreview(); renderSeatMap();
 });
 $("unitPrice").addEventListener("input", updatePreview);
-["movieName", "showDate", "showTime"].forEach(id => $(id).addEventListener("change", async () => {
+$("movieName").addEventListener("change", async () => {
+  syncOtherMovieField();
+  selectedSeats = new Set();
+  await refreshSeatAvailability();
+});
+
+$("otherMovieName").addEventListener("change", async () => {
+  selectedSeats = new Set();
+  await refreshSeatAvailability();
+});
+
+["showDate", "showTime"].forEach(id => $(id).addEventListener("change", async () => {
   selectedSeats = new Set();
   await refreshSeatAvailability();
 }));
@@ -250,5 +279,6 @@ $("reportType").addEventListener("change", () => {
   refreshReportSuggestions();
 });
 $("reportType").dispatchEvent(new Event("change"));
+syncOtherMovieField();
 renderSeatMap();
 loadAll();
