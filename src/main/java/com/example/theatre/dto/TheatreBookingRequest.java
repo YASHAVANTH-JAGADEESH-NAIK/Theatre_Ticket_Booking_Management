@@ -6,14 +6,14 @@ import java.time.LocalDate;
 import java.util.Set;
 
 public class TheatreBookingRequest {
-    @NotBlank @Size(max = 100)
+    @NotBlank @Size(max = 100) @Pattern(regexp = "[A-Za-z0-9]+(?: [A-Za-z0-9]+)*", message = "Customer name may contain letters, numbers and spaces only")
     private String customerName;
     @NotBlank @Size(max = 100)
     private String movieName;
     @NotNull @FutureOrPresent
     private LocalDate showDate;
-    @NotBlank @Pattern(regexp = "^(0[1-9]|1[0-2]):[0-5][0-9]\\s?(AM|PM)$",
-            message = "Show time must use format hh:mm AM/PM, for example 07:30 PM")
+    @NotBlank @Pattern(regexp = "^(09:00 AM|12:00 PM|03:00 PM|06:00 PM|09:00 PM)$",
+            message = "Choose a show time in a 3-hour interval")
     private String showTime;
     @NotNull @Min(1) @Max(20)
     private Integer seatsBooked;

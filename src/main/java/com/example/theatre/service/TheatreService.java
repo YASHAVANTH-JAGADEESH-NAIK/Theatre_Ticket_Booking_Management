@@ -75,6 +75,21 @@ public class TheatreService {
     private void validateSeats(TheatreBookingRequest request, Integer excludeBookingId) {
         if (request.getSeatNumbers() == null || request.getSeatNumbers().size() != request.getSeatsBooked())
             throw new IllegalArgumentException("Please select exactly " + request.getSeatsBooked() + " seats.");
+
+        // Each booking uses one section price: A-C = front, D-F = middle, G-H = balcony.
+        Set<Integer> expectedPrices = new LinkedHashSet<>();
+        for (String seat : request.getSeatNumbers()) {
+            char row = seat.charAt(0);
+            int price = row >= 'A' && row <= 'C' ? 150
+                    : row >= 'D' && row <= 'F' ? 200
+                    : row >= 'G' && row <= 'H' ? 250 : -1;
+            if (price < 0) throw new IllegalArgumentException("Invalid seat row: " + seat);
+            expectedPrices.add(price);
+        }
+        if (expectedPrices.size() != 1)
+            throw new IllegalArgumentException("Please select seats from one section only (Front, Middle or Balcony).");
+        if (request.getUnitPrice() == null || request.getUnitPrice().compareTo(BigDecimal.valueOf(expectedPrices.iterator().next())) != 0)
+            throw new IllegalArgumentException("Ticket price does not match the selected seat section.");
         Set<String> booked = bookedSeats(request.getMovieName(), request.getShowDate(), request.getShowTime(), excludeBookingId);
         Set<String> conflicts = new LinkedHashSet<>(request.getSeatNumbers());
         conflicts.retainAll(booked);

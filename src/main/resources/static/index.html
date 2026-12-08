@@ -789,8 +789,11 @@
                         class="form-control"
                         id="customerName"
                         maxlength="100"
-                        placeholder="Enter customer full name"
+                        pattern="[A-Za-z0-9]+(?: [A-Za-z0-9]+)*"
+                        title="Use letters and numbers only; spaces between words are allowed."
+                        placeholder="Enter name (letters and numbers only)"
                         required>
+                    <small class="text-secondary">Letters and numbers only. No punctuation or special characters.</small>
 
                 </div>
 
@@ -871,33 +874,11 @@
                         required>
 
                         <option value="">-- Select Show Time --</option>
-
                         <option value="09:00 AM">09:00 AM</option>
-
-                        <option value="10:00 AM">10:00 AM</option>
-
-                        <option value="11:00 AM">11:00 AM</option>
-
                         <option value="12:00 PM">12:00 PM</option>
-
-                        <option value="01:00 PM">01:00 PM</option>
-
-                        <option value="02:00 PM">02:00 PM</option>
-
                         <option value="03:00 PM">03:00 PM</option>
-
-                        <option value="04:00 PM">04:00 PM</option>
-
-                        <option value="05:00 PM">05:00 PM</option>
-
                         <option value="06:00 PM">06:00 PM</option>
-
-                        <option value="07:00 PM">07:00 PM</option>
-
-                        <option value="08:00 PM">08:00 PM</option>
-
                         <option value="09:00 PM">09:00 PM</option>
-
                     </select>
 
                 </div>
@@ -956,14 +937,13 @@
                         PRICE PER SEAT (₹) *
                     </label>
 
-                    <input
-                        type="number"
-                        min="0.01"
-                        step="0.01"
-                        class="form-control"
-                        id="unitPrice"
-                        placeholder="e.g. 180"
-                        required>
+                    <select class="form-select" id="unitPrice" required>
+                        <option value="">Select seats to set price automatically</option>
+                        <option value="150">Front rows (A–C) — ₹150</option>
+                        <option value="200">Middle rows (D–F) — ₹200</option>
+                        <option value="250">Last / Balcony rows (G–H) — ₹250</option>
+                    </select>
+                    <small class="text-secondary">Price is set automatically from the selected seat row. One booking can contain seats from one section only.</small>
 
                 </div>
 
@@ -1032,7 +1012,7 @@
                 <h2>Search & Reports</h2>
 
                 <p>
-                    Filter records by date, movie or customer.
+                    Reports update automatically when you choose a report type or value.
                 </p>
 
             </div>
@@ -1075,13 +1055,9 @@
                         SEARCH VALUE
                     </label>
 
-                    <input
-                        id="reportValue"
-                        class="form-control"
-                        list="reportValueOptions"
-                        autocomplete="off"
-                        placeholder="Select or enter report value">
-                    <datalist id="reportValueOptions"></datalist>
+                    <select id="reportValue" class="form-select">
+                        <option value="">Choose a report value</option>
+                    </select>
 
                 </div>
 
@@ -1089,15 +1065,7 @@
                 <div class="col-md-4 d-flex gap-2">
 
                     <button
-                        class="btn btn-dark flex-grow-1"
-                        id="filterBtn">
-
-                        Run report ↗
-
-                    </button>
-
-                    <button
-                        class="btn btn-quiet"
+                        class="btn btn-quiet flex-grow-1"
                         id="resetBtn">
 
                         Reset

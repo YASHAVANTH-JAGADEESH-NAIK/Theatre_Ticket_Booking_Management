@@ -38,6 +38,23 @@ async function request(url, options = {}) {
   }
   return data;
 }
+
+function seatZone(seat) {
+  const row = String(seat || "").charAt(0).toUpperCase();
+  if (["A", "B", "C"].includes(row)) return { key: "front", price: 150, label: "Front rows" };
+  if (["D", "E", "F"].includes(row)) return { key: "middle", price: 200, label: "Middle rows" };
+  if (["G", "H"].includes(row)) return { key: "balcony", price: 250, label: "Last / Balcony rows" };
+  return null;
+}
+function syncSeatPrice() {
+  const zones = [...new Set([...selectedSeats].map(seat => seatZone(seat)?.key).filter(Boolean))];
+  const priceSelect = $("unitPrice");
+  if (!zones.length) { priceSelect.value = ""; updatePreview(); return; }
+  const zone = seatZone([...selectedSeats][0]);
+  priceSelect.value = String(zone.price);
+  updatePreview();
+}
+
 function updatePreview() {
   const seats = Number($("seatsBooked").value || 0);
   const price = Number($("unitPrice").value || 0);
@@ -104,8 +121,9 @@ function clearForm() {
   $("seatPickerHint").textContent = "Choose a movie, date and show time to view availability.";
 }
 function validateForm() {
-  const timePattern = /^(0[1-9]|1[0-2]):[0-5][0-9]\s?(AM|PM)$/i;
+  const timePattern = /^(09:00 AM|12:00 PM|03:00 PM|06:00 PM|09:00 PM)$/;
   if (!$("customerName").value.trim() || !getMovieName()) throw new Error("Customer name and movie name are required.");
+  if (!/^[A-Za-z0-9]+(?: [A-Za-z0-9]+)*$/.test($("customerName").value.trim())) throw new Error("Customer name may contain letters, numbers and spaces only. Special characters are not allowed.");
   if (!$("showDate").value || $("showDate").value < new Date().toLocaleDateString("en-CA")) throw new Error("Please select today or a future show date.");
   if (!timePattern.test($("showTime").value.trim())) throw new Error("Select a valid show time.");
   const seats = Number($("seatsBooked").value), price = Number($("unitPrice").value);
@@ -145,13 +163,15 @@ function updateStats(bookings) {
 }
 function refreshReportSuggestions() {
   const type = $("reportType").value;
-  const values = type === "movie" ? allBookingsCache.map(b => b.movieName)
+  const values = type === "date" ? allBookingsCache.map(b => b.showDate)
+    : type === "movie" ? allBookingsCache.map(b => b.movieName)
     : type === "customer" ? allBookingsCache.map(b => b.customerName)
     : type === "time" ? allBookingsCache.map(b => b.showTime) : [];
   const uniqueValues = [...new Set(values.filter(Boolean).map(value => String(value).trim()))]
     .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
-  $("reportValueOptions").innerHTML = uniqueValues
-    .map(value => `<option value="${escapeHtml(value)}"></option>`).join("");
+  const select = $("reportValue");
+  select.innerHTML = '<option value="">Choose a report value</option>' +
+    uniqueValues.map(value => `<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`).join("");
 }
 async function loadAll() {
   try {
@@ -166,7 +186,7 @@ async function runReport() {
   const type = $("reportType").value, value = $("reportValue").value.trim();
   try {
     if (type === "all") { await loadAll(); return; }
-    if (!value) throw new Error("Enter a value for the selected report.");
+    if (!value) { renderRows(allBookingsCache); return; }
     const params = new URLSearchParams();
     let endpoint = "";
     if (type === "date") { endpoint = "date"; params.set("showDate", value); }
@@ -197,9 +217,11 @@ $("seatMap").addEventListener("click", event => {
     const required = Number($("seatsBooked").value || 0);
     if (!required) { showAlert("Enter the number of seats first.", "warning"); return; }
     if (selectedSeats.size >= required) { showAlert(`You can select only ${required} seats.`, "warning"); return; }
+    if (selectedSeats.size && seatZone([...selectedSeats][0]).key !== seatZone(seat).key) { showAlert("Please select seats from the same section to apply one ticket price.", "warning"); return; }
     selectedSeats.add(seat);
   }
   renderSeatMap();
+  syncSeatPrice();
 });
 $("bookingRows").addEventListener("click", async (event) => {
   const editId = event.target.dataset.edit;
@@ -219,6 +241,7 @@ $("bookingRows").addEventListener("click", async (event) => {
       $("seatsBooked").value = b.seatsBooked;
       $("unitPrice").value = b.unitPrice;
       selectedSeats = new Set(b.seatNumbers || []);
+      syncSeatPrice();
       $("saveBtn").textContent = "Update booking →";
       await refreshSeatAvailability();
       renderSeatMap();
@@ -242,7 +265,6 @@ $("confirmDeleteBtn").addEventListener("click", async () => {
 });
 $("newBookingBtn").addEventListener("click", () => { clearForm(); $("customerName").focus(); });
 $("clearBtn").addEventListener("click", clearForm);
-$("filterBtn").addEventListener("click", runReport);
 $("resetBtn").addEventListener("click", () => { $("reportType").value = "all"; $("reportValue").value = ""; $("reportType").dispatchEvent(new Event("change")); loadAll(); });
 $("refreshBtn").addEventListener("click", loadAll);
 $("seatsBooked").addEventListener("input", () => {
@@ -250,7 +272,7 @@ $("seatsBooked").addEventListener("input", () => {
   if (selectedSeats.size > required) selectedSeats = new Set([...selectedSeats].slice(0, required));
   updatePreview(); renderSeatMap();
 });
-$("unitPrice").addEventListener("input", updatePreview);
+$("unitPrice").addEventListener("change", updatePreview);
 $("movieName").addEventListener("change", async () => {
   syncOtherMovieField();
   selectedSeats = new Set();
@@ -268,16 +290,12 @@ $("otherMovieName").addEventListener("change", async () => {
 }));
 $("reportType").addEventListener("change", () => {
   const type = $("reportType").value;
-  $("reportValue").type = type === "date" ? "date" : "text";
-  $("reportValue").value = "";
-  $("reportValue").placeholder = type === "date" ? "Choose show date"
-    : type === "movie" ? "Choose or enter movie name"
-    : type === "customer" ? "Choose or enter customer name"
-    : type === "time" ? "Choose or enter show time" : "Select or enter report value";
   $("reportValueWrap").style.visibility = type === "all" ? "hidden" : "visible";
-  $("reportValue").setAttribute("list", type === "movie" || type === "customer" || type === "time" ? "reportValueOptions" : "");
   refreshReportSuggestions();
+  if (type === "all") loadAll();
+  else runReport();
 });
+$("reportValue").addEventListener("change", runReport);
 $("reportType").dispatchEvent(new Event("change"));
 syncOtherMovieField();
 renderSeatMap();
