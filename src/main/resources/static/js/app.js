@@ -18,6 +18,20 @@ function syncOtherMovieField() {
   if (!isOther) $("otherMovieName").value = "";
 }
 const deleteModal = new bootstrap.Modal($("deleteModal"));
+const ticketModal = new bootstrap.Modal($("ticketModal"));
+function showTicket(b) {
+  const seats = (b.seatNumbers || []).slice().sort().join(", ") || "Not assigned";
+  const code = `TKT-${String(b.bookingId).padStart(6, "0")}`;
+  const row = (k, v) => `<div class="row-item"><span>${k}</span><span>${escapeHtml(v)}</span></div>`;
+  $("ticketBody").innerHTML = `<div class="ticket"><h4>CINEMA TICKET</h4><div class="sub">Booking confirmed</div>
+    ${row("Ticket No.", code)}${row("Name", b.customerName)}${row("Movie", b.movieName)}
+    ${row("Date", b.showDate)}${row("Show time", b.showTime)}${row("Seats", seats)}
+    ${row("No. of seats", b.seatsBooked)}${row("Price / seat", money(b.unitPrice))}
+    <div class="row-item total"><span>Total paid</span><span>${money(b.totalAmount)}</span></div>
+    <div class="stub">||| ${code} |||</div></div>`;
+  ticketModal.show();
+}
+$("printTicketBtn").addEventListener("click", () => window.print());
 
 function money(value) {
   return new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(Number(value || 0));
@@ -153,7 +167,7 @@ function renderRows(bookings) {
       <td>${b.bookingId}</td><td>${escapeHtml(b.customerName)}</td><td>${escapeHtml(b.movieName)}</td>
       <td>${escapeHtml(b.showDate)}</td><td>${escapeHtml(b.showTime)}</td><td>${b.seatsBooked}</td>
       <td>${escapeHtml((b.seatNumbers || []).join(", ") || "Not assigned")}</td><td>${money(b.unitPrice)}</td><td class="fw-semibold">${money(b.totalAmount)}</td>
-      <td class="text-nowrap"><button class="btn btn-sm btn-outline-primary action-btn me-1" data-edit="${b.bookingId}">Edit</button><button class="btn btn-sm btn-outline-danger action-btn" data-delete="${b.bookingId}">Cancel</button></td>
+      <td class="text-nowrap"><button class="btn btn-sm btn-outline-success action-btn me-1" data-ticket="${b.bookingId}">Ticket</button><button class="btn btn-sm btn-outline-primary action-btn me-1" data-edit="${b.bookingId}">Edit</button><button class="btn btn-sm btn-outline-danger action-btn" data-delete="${b.bookingId}">Cancel</button></td>
     </tr>`).join("");
 }
 function updateStats(bookings) {
@@ -202,10 +216,11 @@ $("bookingForm").addEventListener("submit", async (event) => {
     validateForm();
     const id = $("bookingId").value;
     const url = id ? `${API}/${id}` : API;
-    await request(url, { method: id ? "PUT" : "POST", body: JSON.stringify(formPayload()) });
+    const saved = await request(url, { method: id ? "PUT" : "POST", body: JSON.stringify(formPayload()) });
     showAlert(id ? "Booking updated successfully." : `Booking confirmed! Seats: ${[...selectedSeats].sort().join(", ")}`);
     clearForm();
     await loadAll();
+    if (saved && saved.bookingId) showTicket(saved);
   } catch (error) { showAlert(error.message, "danger"); }
 });
 $("seatMap").addEventListener("click", event => {
@@ -226,6 +241,10 @@ $("seatMap").addEventListener("click", event => {
 $("bookingRows").addEventListener("click", async (event) => {
   const editId = event.target.dataset.edit;
   const deleteId = event.target.dataset.delete;
+  const ticketId = event.target.dataset.ticket;
+  if (ticketId) {
+    try { showTicket(await request(`${API}/${ticketId}`)); } catch (error) { showAlert(error.message, "danger"); }
+  }
   if (editId) {
     try {
       const b = await request(`${API}/${editId}`);
