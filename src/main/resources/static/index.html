@@ -1268,30 +1268,37 @@
 <!-- TICKET MODAL -->
 <div class="modal fade" id="ticketModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
+    <div class="modal-content ticket-dialog">
       <div class="modal-header"><h5 class="modal-title">Your Ticket</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body" id="ticketBody"></div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button type="button" class="btn btn-outline-light" data-bs-dismiss="modal">Close</button>
         <button type="button" class="btn btn-primary" id="printTicketBtn">Print / Save PDF</button>
       </div>
     </div>
   </div>
 </div>
 <style>
-.ticket{border:2px dashed #444;border-radius:12px;padding:18px;background:#fffdf5;color:#222}
-.ticket h4{margin:0 0 4px;text-align:center;letter-spacing:2px}
-.ticket .sub{text-align:center;color:#777;font-size:.85rem;margin-bottom:12px}
-.ticket .row-item{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dotted #ccc}
-.ticket .row-item span:first-child{color:#777}
-.ticket .total{font-weight:700;font-size:1.1rem;border-bottom:0;margin-top:6px}
-.ticket .stub{text-align:center;margin-top:12px;font-family:monospace;letter-spacing:3px;font-size:1.1rem}
+.ticket-dialog{background:#202127;color:#f5f2eb}
+.ticket-dialog .modal-header,.ticket-dialog .modal-footer{border-color:#41424a}
+.ticket-dialog .btn-close{filter:invert(1)}
+.ticket-dialog .btn-primary{background:#e6b85c;border-color:#e6b85c;color:#101116;font-weight:700}
+.ticket-dialog .btn-primary:hover{background:#f0c878;border-color:#f0c878}
+.ticket{border:1px solid #e6b85c;border-radius:14px;padding:20px;background:#101116;color:#f5f2eb;font-family:'DM Sans',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ticket h4{margin:0 0 4px;text-align:center;letter-spacing:3px;color:#e6b85c;font-family:'Playfair Display',serif;font-weight:700}
+.ticket .sub{text-align:center;color:#aaa;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed #41424a}
+.ticket .row-item{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #34353e}
+.ticket .row-item span:first-child{color:#aaa;font-size:.8rem;letter-spacing:1px;text-transform:uppercase}
+.ticket .row-item span:last-child{text-align:right;font-weight:600}
+.ticket .total{border-bottom:0;margin-top:8px;padding-top:12px;border-top:1px dashed #41424a}
+.ticket .total span:last-child{color:#e6b85c;font-size:1.25rem;font-weight:800}
+.ticket .stub{text-align:center;margin-top:14px;font-family:monospace;letter-spacing:3px;font-size:1rem;color:#e6b85c}
 @media print{body *{visibility:hidden}#ticketBody,#ticketBody *{visibility:visible}#ticketBody{position:absolute;left:0;top:0;width:100%}}
 </style>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-<script src="/js/app.js?v=2"></script>
+<script src="/js/app.js?v=3"></script>
 
 </body>
 </html>
