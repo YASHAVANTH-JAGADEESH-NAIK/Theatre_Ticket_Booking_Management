@@ -51,6 +51,13 @@ Select the deisred seat in the theatre and shows booked seat at that date.
 
 ![Seat Selection](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/screenshots/seatselection.png)
 
+
+### 5. ticked Booked
+
+After sucessful booking of ticket a ticket is generated.
+
+![Ticket booked](https://github.com/YASHAVANTH-JAGADEESH-NAIK/Theatre_Ticket_Booking_Management/blob/main/screenshots/sucesfulbook.png)
+
 ---
 
 ## ✨ Key Features
